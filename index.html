@@ -1,0 +1,2624 @@
+<!DOCTYPE html>
+<html lang="ja" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e0c15">
+<meta name="description" content="ソウルの路地から来た韓国式の占い館。四柱推命・ムーダン神占・韓国式相性占いを、節気と干支から本式に読みます。">
+<title>韓国占いの館・月下堂 | 四柱推命・神占・相性</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230e0c15'/%3E%3Ccircle cx='16' cy='14' r='7' fill='none' stroke='%23d4af37' stroke-width='1.6'/%3E%3Ctext x='16' y='27' font-size='9' fill='%23d4af37' text-anchor='middle' font-family='serif'%3E月%3C/text%3E%3C/svg%3E">
+<style>
+/* ============================================================
+   月下堂 — 韓国占いの館
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --ink: #0e0c15;
+  --ink-2: #181424;
+  --ink-3: #221c30;
+  --gold: #d4af37;
+  --gold-2: #f0d98a;
+  --gold-dim: #7d6425;
+  --red: #c94a38;
+  --red-deep: #8f2f22;
+  --cream: #f5efe6;
+  --cream-2: #e7ddcb;
+  --text: #ece0cb;
+  --muted: #a3957f;
+  --w-wood: #3f7f5f;
+  --w-fire: #c0523c;
+  --w-earth: #a67c2e;
+  --w-metal: #8a8272;
+  --w-water: #33618c;
+  --serif: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "YuMincho", "Noto Serif JP", "Noto Serif CJK JP", "Times New Roman", serif;
+  --sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "YuGothic", "Noto Sans JP", "Noto Sans CJK JP", "Meiryo", system-ui, -apple-system, sans-serif;
+  --radius: 3px;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(120% 70% at 50% -10%, rgba(201, 74, 56, .13), transparent 62%),
+    radial-gradient(90% 60% at 108% 4%, rgba(212, 175, 55, .09), transparent 70%),
+    radial-gradient(70% 50% at -10% 40%, rgba(51, 97, 140, .10), transparent 70%),
+    linear-gradient(180deg, #0e0c15 0%, #100d19 42%, #0b0912 100%);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.85;
+  letter-spacing: .015em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: rgba(212, 175, 55, .3); color: #fff; }
+
+:focus-visible {
+  outline: 2px solid var(--gold-2);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+a { -webkit-tap-highlight-color: transparent; }
+input::placeholder { color: #8b7f6c; opacity: 1; }
+
+.shell { display: flex; flex-direction: column; }
+
+/* ---------------- hero ---------------- */
+.hero {
+  position: relative;
+  height: clamp(330px, 58vh, 540px);
+  overflow: hidden;
+  isolation: isolate;
+  background: #0a0810;
+}
+.hero__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 24%;
+  filter: saturate(1.03) contrast(1.03) brightness(.96);
+  transform: scale(1.002);
+}
+.hero__veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(14, 12, 21, .78) 0%, rgba(14, 12, 21, .18) 14%, rgba(14, 12, 21, 0) 34%, rgba(14, 12, 21, .12) 60%, rgba(14, 12, 21, .9) 92%, var(--ink) 100%),
+    radial-gradient(120% 85% at 50% 46%, transparent 42%, rgba(6, 4, 10, .62) 100%);
+  pointer-events: none;
+}
+.hero__flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(60% 55% at 50% 42%, rgba(240, 217, 138, .55), rgba(212, 175, 55, .12) 45%, transparent 72%);
+  mix-blend-mode: screen;
+}
+
+/* 看板 */
+.sign {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 3;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 11px 9px 11px 7px;
+  background: linear-gradient(160deg, rgba(11, 9, 16, .9), rgba(24, 16, 30, .66));
+  border: 1px solid rgba(212, 175, 55, .52);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .45), 0 14px 34px rgba(0, 0, 0, .45), inset 0 0 22px rgba(212, 175, 55, .08);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+.sign__small {
+  writing-mode: vertical-rl;
+  font-size: 9.5px;
+  letter-spacing: .3em;
+  color: var(--gold);
+  opacity: .9;
+  padding-right: 7px;
+  border-right: 1px solid rgba(212, 175, 55, .28);
+  line-height: 1;
+}
+.sign__big {
+  writing-mode: vertical-rl;
+  font-family: var(--serif);
+  font-size: 23px;
+  line-height: 1.2;
+  letter-spacing: .16em;
+  color: #f6e6bd;
+  text-shadow: 0 0 18px rgba(212, 175, 55, .4);
+}
+.sign__seal {
+  display: none;
+  align-self: flex-end;
+  width: 17px;
+  height: 17px;
+  border: 1px solid rgba(201, 74, 56, .8);
+  color: #e07d68;
+  font-family: var(--serif);
+  font-size: 11px;
+  line-height: 15px;
+  text-align: center;
+  transform: rotate(-3deg);
+}
+
+/* 吹き出し */
+.speech {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 4;
+  padding: 13px 15px 13px 15px;
+  background:
+    linear-gradient(180deg, #faf4e9, var(--cream) 60%, #efe6d5);
+  color: #241d15;
+  border-radius: 3px;
+  box-shadow: 0 18px 34px rgba(0, 0, 0, .5), inset 0 0 0 1px rgba(120, 90, 40, .22);
+  min-height: 88px;
+}
+.speech::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 44px;
+  width: 15px;
+  height: 15px;
+  background: #faf4e9;
+  border-left: 1px solid rgba(120, 90, 40, .22);
+  border-top: 1px solid rgba(120, 90, 40, .22);
+  transform: rotate(45deg);
+}
+.speech__who {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 4px;
+  font-size: 10.5px;
+  letter-spacing: .16em;
+  color: var(--red-deep);
+  font-weight: 700;
+}
+.speech__who span.en {
+  color: #8b7860;
+  font-weight: 500;
+  letter-spacing: .08em;
+}
+.speech__who i {
+  width: 5px;
+  height: 5px;
+  background: var(--red);
+  border-radius: 50%;
+  display: inline-block;
+}
+.speech__text {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 14.5px;
+  line-height: 1.75;
+  letter-spacing: .035em;
+  color: #262019;
+  transition: opacity .22s ease;
+}
+.speech__text.is-fading { opacity: 0; }
+
+/* ---------------- tabs ---------------- */
+.tabs {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 9px 10px;
+  background: linear-gradient(180deg, rgba(14, 12, 21, .97), rgba(14, 12, 21, .9));
+  border-bottom: 1px solid rgba(212, 175, 55, .2);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 7px 4px 8px;
+  border: 1px solid rgba(212, 175, 55, .26);
+  background: linear-gradient(180deg, rgba(32, 26, 44, .9), rgba(18, 14, 26, .9));
+  color: #cbbda6;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: border-color .2s ease, color .2s ease, background .2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.tab__icon { font-size: 15px; line-height: 1; filter: grayscale(.25) brightness(.95); }
+.tab__label {
+  font-family: var(--serif);
+  font-size: 13px;
+  letter-spacing: .09em;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.tab__sub { font-size: 9.5px; letter-spacing: .06em; color: #a4977f; line-height: 1.2; }
+.tab[aria-selected="true"] {
+  color: #fff5dc;
+  border-color: rgba(212, 175, 55, .85);
+  background: linear-gradient(180deg, #3a1620, #210f19);
+  box-shadow: 0 0 0 1px rgba(212, 175, 55, .2), 0 8px 20px rgba(201, 74, 56, .22), inset 0 1px 0 rgba(240, 217, 138, .25);
+}
+.tab[aria-selected="true"] .tab__icon { filter: none; }
+.tab[aria-selected="true"] .tab__sub { color: #d8b7a4; }
+.tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -1px;
+  width: 34px;
+  height: 2px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* ---------------- panels ---------------- */
+.main-col { flex: 1; min-width: 0; }
+.panel { padding: 22px 15px 8px; }
+.panel[hidden] { display: none; }
+
+.panel__head { margin-bottom: 18px; }
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-size: 11px;
+  letter-spacing: .26em;
+  color: var(--gold);
+  font-weight: 600;
+}
+.kicker::before {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+h2 {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-size: clamp(22px, 6vw, 29px);
+  line-height: 1.4;
+  letter-spacing: .05em;
+  font-weight: 600;
+  color: #f7ead0;
+}
+.lede {
+  margin: 0;
+  color: #b3a591;
+  font-size: 13.5px;
+  line-height: 1.9;
+  max-width: 62ch;
+}
+
+/* ---------------- form ---------------- */
+.form {
+  margin: 0 0 8px;
+  padding: 18px 16px 16px;
+  border: 1px solid rgba(212, 175, 55, .22);
+  background:
+    linear-gradient(180deg, rgba(34, 27, 46, .72), rgba(20, 16, 30, .72));
+  border-radius: var(--radius);
+  box-shadow: inset 0 1px 0 rgba(240, 217, 138, .07);
+}
+.field { margin-bottom: 14px; min-width: 0; }
+.field > label,
+.field__label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 11.5px;
+  letter-spacing: .14em;
+  color: #cbb894;
+  font-weight: 600;
+}
+.field input[type="text"],
+.field select {
+  color-scheme: dark;
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid rgba(212, 175, 55, .3);
+  border-radius: 2px;
+  background: rgba(10, 8, 16, .7);
+  color: #f3e9d6;
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.4;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.field select {
+  background-image:
+    linear-gradient(45deg, transparent 50%, #c9ae6a 50%),
+    linear-gradient(135deg, #c9ae6a 50%, transparent 50%);
+  background-position: calc(100% - 17px) 19px, calc(100% - 12px) 19px;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 34px;
+}
+.field input[type="date"] {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid rgba(212, 175, 55, .3);
+  border-radius: 2px;
+  background: rgba(10, 8, 16, .7);
+  color: #f3e9d6;
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.4;
+  color-scheme: dark;
+}
+.field input:focus, .field select:focus { border-color: rgba(212, 175, 55, .8); }
+
+.hint {
+  min-height: 20px;
+  margin: 2px 0 10px;
+  font-size: 12px;
+  color: #e08a72;
+  letter-spacing: .04em;
+}
+
+.seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 1px solid rgba(212, 175, 55, .3);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.seg__btn {
+  padding: 11px 4px;
+  background: rgba(10, 8, 16, .7);
+  border: 0;
+  color: #b8aa94;
+  cursor: pointer;
+  font-size: 14px;
+  letter-spacing: .08em;
+  transition: background .18s ease, color .18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.seg__btn + .seg__btn { border-left: 1px solid rgba(212, 175, 55, .22); }
+.seg__btn.is-on {
+  background: linear-gradient(180deg, #f0d98a, #c9a233);
+  color: #241a08;
+  font-weight: 700;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  padding: 14px 18px;
+  border: 1px solid rgba(240, 217, 138, .5);
+  border-radius: 2px;
+  background: linear-gradient(180deg, #f3dd95, #cfa93c 55%, #b8902f);
+  color: #251a07;
+  font-family: var(--serif);
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 10px 26px rgba(201, 74, 56, .16), inset 0 1px 0 rgba(255, 250, 232, .7);
+  transition: transform .12s ease, filter .2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active { transform: translateY(1px) scale(.997); }
+.btn:hover { filter: brightness(1.04); }
+.btn--ghost {
+  background: transparent;
+  color: #e6d6b3;
+  border: 1px solid rgba(212, 175, 55, .45);
+  box-shadow: none;
+  font-weight: 600;
+}
+.btn--small { width: auto; padding: 10px 18px; font-size: 13.5px; letter-spacing: .1em; }
+
+/* ---------------- result paper ---------------- */
+.out { margin-top: 20px; scroll-margin-top: 96px; }
+.out:empty { display: none; }
+
+.paper {
+  position: relative;
+  padding: 22px 16px 24px;
+  background:
+    radial-gradient(130% 60% at 50% 0%, #fbf6ec, var(--cream) 55%, #ece2d1 100%);
+  color: #241d15;
+  border-radius: 3px;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, .5), 0 0 0 1px rgba(212, 175, 55, .35), inset 0 0 0 1px rgba(120, 90, 40, .16);
+  animation: paperIn .5s cubic-bezier(.22, .61, .36, 1) both;
+  overflow: hidden;
+}
+.paper > * { position: relative; z-index: 1; }
+.paper::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(201, 74, 56, .22);
+  border-radius: 1px;
+  pointer-events: none;
+  z-index: 0;
+}
+.paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(rgba(140, 110, 60, .10) .7px, transparent .8px),
+    radial-gradient(rgba(255, 255, 255, .5) .7px, transparent .8px);
+  background-size: 5px 5px, 7px 7px;
+  background-position: 0 0, 2px 3px;
+  opacity: .55;
+}
+@keyframes paperIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+.paper__head { margin-bottom: 4px; padding-right: 50px; }
+.paper__kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  font-size: 10.5px;
+  letter-spacing: .24em;
+  color: #a4482f;
+  font-weight: 700;
+}
+.paper__kicker::before {
+  content: "";
+  width: 14px;
+  height: 1px;
+  background: #c9a233;
+}
+.paper__title {
+  margin: 0 0 6px;
+  font-family: var(--serif);
+  font-size: clamp(21px, 5.6vw, 26px);
+  line-height: 1.45;
+  letter-spacing: .04em;
+  color: #1d1811;
+  font-weight: 600;
+}
+.paper__meta span { display: inline-block; margin-right: 9px; white-space: nowrap; }
+.paper__meta {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: .05em;
+  color: #7a6a55;
+  line-height: 1.7;
+}
+
+.stamp {
+  position: absolute;
+  top: 16px;
+  right: 14px;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 2px solid rgba(201, 74, 56, .75);
+  color: rgba(201, 74, 56, .9);
+  font-family: var(--serif);
+  font-size: 15px;
+  line-height: 1.1;
+  letter-spacing: .04em;
+  text-align: center;
+  transform: rotate(-6deg);
+  border-radius: 2px;
+  opacity: .9;
+  mix-blend-mode: multiply;
+}
+
+/* 四柱 */
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  margin: 16px 0 6px;
+}
+.pillar {
+  position: relative;
+  padding: 9px 2px 10px;
+  text-align: center;
+  border: 1px solid rgba(140, 110, 60, .28);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .55), rgba(245, 239, 230, .2));
+  border-radius: 2px;
+}
+.pillar--unknown { opacity: .62; }
+.pillar--self {
+  border-color: rgba(201, 74, 56, .55);
+  box-shadow: inset 0 0 0 1px rgba(201, 74, 56, .18);
+}
+.pillar__role {
+  display: block;
+  font-size: 9.5px;
+  letter-spacing: .12em;
+  color: #8a7860;
+  margin-bottom: 2px;
+}
+.pillar__char {
+  display: block;
+  font-family: var(--serif);
+  font-size: 30px;
+  line-height: 1.25;
+  font-weight: 600;
+  color: #2a2318;
+}
+.pillar__char + .pillar__char { margin-top: -2px; }
+.pillar__el {
+  display: block;
+  margin-top: 4px;
+  font-size: 9.5px;
+  letter-spacing: .1em;
+  color: #7d6c56;
+}
+.pillar__god {
+  display: block;
+  margin-top: 1px;
+  font-size: 9px;
+  letter-spacing: .04em;
+  color: #a4482f;
+}
+.el-0 { color: var(--w-wood) !important; }
+.el-1 { color: var(--w-fire) !important; }
+.el-2 { color: var(--w-earth) !important; }
+.el-3 { color: #6f6858 !important; }
+.el-4 { color: var(--w-water) !important; }
+
+.dm {
+  display: flex;
+  gap: 2px 12px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  margin: 12px 0 2px;
+  padding: 10px 12px;
+  background: rgba(201, 74, 56, .06);
+  border-left: 2px solid rgba(201, 74, 56, .5);
+}
+.dm b {
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.4;
+  letter-spacing: .06em;
+  color: #1d1811;
+  font-weight: 600;
+}
+.dm span { font-size: 12.5px; line-height: 1.6; color: #6d5d49; }
+
+/* 五行 */
+.balance { margin: 20px 0 4px; }
+.balance__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.balance__head h4 { margin: 0; }
+.balance__note { font-size: 11px; color: #8a7860; letter-spacing: .04em; }
+.bar-row {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) 46px;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+}
+.bar-row__name {
+  font-family: var(--serif);
+  font-size: 15px;
+  letter-spacing: .04em;
+}
+.bar-row__name small { font-size: 9px; color: #8a7860; margin-left: 3px; letter-spacing: 0; }
+.bar-track {
+  display: block;
+  height: 9px;
+  background: rgba(120, 95, 55, .12);
+  border-radius: 1px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(120, 95, 55, .09);
+}
+.bar-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 1px;
+  transition: width .9s cubic-bezier(.22, .61, .36, 1);
+}
+.bar-row__val { font-size: 11px; color: #6d5d49; text-align: right; letter-spacing: .03em; }
+.bar-row__val em { font-style: normal; color: #a4482f; font-weight: 700; }
+
+.chip {
+  display: inline-block;
+  padding: 2px 8px;
+  margin: 2px 4px 2px 0;
+  font-size: 10.5px;
+  letter-spacing: .06em;
+  border: 1px solid rgba(140, 110, 60, .35);
+  border-radius: 20px;
+  color: #6d5d49;
+  background: rgba(255, 255, 255, .4);
+}
+.chip--hot { border-color: rgba(201, 74, 56, .45); color: #a4482f; background: rgba(201, 74, 56, .07); }
+
+/* readings */
+.reads { margin-top: 20px; display: grid; gap: 16px; }
+.read {
+  padding-top: 14px;
+  border-top: 1px solid rgba(140, 110, 60, .18);
+}
+.read h4 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 6px;
+  font-family: var(--serif);
+  font-size: 15.5px;
+  letter-spacing: .06em;
+  color: #1d1811;
+  font-weight: 600;
+}
+.read h4 span {
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: .16em;
+  color: #a4482f;
+  font-weight: 700;
+}
+.read p { margin: 0 0 8px; font-size: 14px; line-height: 1.95; color: #3a3128; }
+.read p:last-child { margin-bottom: 0; }
+.read p.next {
+  margin-top: 8px;
+  padding-left: 10px;
+  border-left: 2px solid rgba(201, 74, 56, .28);
+  font-size: 13.5px;
+  color: #5a4c3b;
+}
+.pillars-note {
+  margin: 6px 0 0;
+  font-size: 10.5px;
+  line-height: 1.8;
+  letter-spacing: .02em;
+  color: #8a7860;
+}
+
+.keys { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+.key {
+  padding: 9px 11px;
+  background: rgba(140, 110, 60, .07);
+  border: 1px solid rgba(140, 110, 60, .16);
+  border-radius: 2px;
+}
+.key dt { font-size: 10px; letter-spacing: .14em; color: #8a7860; margin: 0 0 2px; }
+.key dd {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 14px;
+  color: #1d1811;
+  letter-spacing: .04em;
+}
+
+/* amulet */
+.amulet {
+  margin-top: 22px;
+  padding: 16px 12px 16px;
+  background: linear-gradient(180deg, #191322, #0d0b14);
+  border: 1px solid rgba(212, 175, 55, .3);
+  border-radius: 3px;
+  text-align: center;
+}
+.amulet h4 {
+  margin: 0 0 4px;
+  font-family: var(--serif);
+  font-size: 15px;
+  letter-spacing: .14em;
+  color: var(--gold-2);
+  font-weight: 600;
+}
+.amulet p {
+  margin: 0 0 12px;
+  font-size: 11.5px;
+  color: #9d8e79;
+  letter-spacing: .03em;
+}
+.amulet canvas {
+  display: block;
+  width: 100%;
+  max-width: 230px;
+  height: auto;
+  margin: 0 auto 14px;
+  border-radius: 2px;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, .55);
+}
+.amulet .btn { max-width: 280px; margin: 0 auto; }
+
+/* ---------------- 神占 ---------------- */
+.obirth {
+  margin: 0 0 14px;
+  padding: 12px 14px 11px;
+  border: 1px solid rgba(212, 175, 55, .22);
+  background: linear-gradient(180deg, rgba(34, 27, 46, .6), rgba(20, 16, 30, .6));
+  border-radius: var(--radius);
+  box-shadow: inset 0 1px 0 rgba(240, 217, 138, .06);
+}
+.obirth__row {
+  display: flex;
+  align-items: center;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+}
+.obirth__label {
+  flex: 0 0 auto;
+  font-size: 11.5px;
+  letter-spacing: .14em;
+  color: #cbb894;
+  font-weight: 600;
+}
+.obirth__label span {
+  margin-left: 6px;
+  padding: 0 7px;
+  font-size: 9.5px;
+  letter-spacing: .1em;
+  color: #a1957f;
+  border: 1px solid rgba(212, 175, 55, .32);
+  border-radius: 10px;
+  vertical-align: 1px;
+}
+.obirth input[type="date"] {
+  flex: 1 1 150px;
+  min-width: 0;
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid rgba(212, 175, 55, .3);
+  border-radius: 2px;
+  background: rgba(10, 8, 16, .7);
+  color: #f3e9d6;
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.4;
+  color-scheme: dark;
+}
+.obirth input[type="date"]:focus { border-color: rgba(212, 175, 55, .8); }
+.obirth__note {
+  margin: 8px 0 0;
+  font-size: 10.5px;
+  line-height: 1.75;
+  letter-spacing: .02em;
+  color: #8f8270;
+}
+.obirth__state {
+  margin: 5px 0 0;
+  font-size: 10.5px;
+  line-height: 1.7;
+  letter-spacing: .04em;
+  color: #c9a233;
+}
+.obirth__state:empty { display: none; }
+
+.cats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+.cat {
+  padding: 13px 10px;
+  border: 1px solid rgba(212, 175, 55, .26);
+  background: linear-gradient(180deg, rgba(33, 27, 45, .8), rgba(18, 14, 27, .8));
+  border-radius: 2px;
+  color: #c9baa4;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color .18s, background .18s, color .18s;
+  -webkit-tap-highlight-color: transparent;
+}
+.cat b {
+  display: block;
+  font-family: var(--serif);
+  font-size: 14.5px;
+  letter-spacing: .06em;
+  font-weight: 600;
+  color: #ecdcbe;
+}
+.cat small { display: block; margin-top: 2px; font-size: 10px; letter-spacing: .08em; color: #a1957f; }
+.cat[aria-pressed="true"] {
+  border-color: rgba(212, 175, 55, .8);
+  background: linear-gradient(180deg, #3a1620, #1d0f18);
+  box-shadow: 0 0 0 1px rgba(212, 175, 55, .18), 0 8px 20px rgba(201, 74, 56, .22);
+}
+.cat[aria-pressed="true"] b { color: #fff5dc; }
+
+/* 神占結果：日主バッジ */
+.oracle-sign {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  margin: 12px 0 0;
+  padding: 9px 12px;
+  background: rgba(201, 74, 56, .06);
+  border-left: 2px solid rgba(201, 74, 56, .5);
+}
+.oracle-sign b {
+  font-family: var(--serif);
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: .05em;
+  font-weight: 600;
+  color: #1d1811;
+  white-space: nowrap;
+}
+.oracle-sign b i { font-style: normal; font-size: 16px; }
+.oracle-sign span {
+  flex: 1 1 100%;
+  font-size: 11.5px;
+  line-height: 1.75;
+  letter-spacing: .02em;
+  color: #6d5d49;
+}
+.oracle-more {
+  margin: 16px 0 0;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(140, 110, 60, .3);
+  font-size: 11.5px;
+  line-height: 1.7;
+  letter-spacing: .04em;
+  color: #8a7860;
+  text-align: center;
+}
+.oracle-read { border-top-color: rgba(201, 74, 56, .28); }
+
+.bell-zone { text-align: center; padding: 2px 0 0; }
+.bell-btn {
+  position: relative;
+  width: 100%;
+  padding: 16px 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid rgba(240, 217, 138, .5);
+  border-radius: 2px;
+  background: linear-gradient(180deg, #f3dd95, #cfa93c 55%, #b8902f);
+  color: #251a07;
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(201, 74, 56, .16), inset 0 1px 0 rgba(255, 250, 232, .7);
+  -webkit-tap-highlight-color: transparent;
+}
+.bell-btn[disabled] { cursor: default; opacity: .75; }
+.bell-btn__bell { font-size: 18px; display: inline-block; }
+.bell-btn.is-ringing .bell-btn__bell { animation: bellSwing .55s ease-in-out 2; }
+@keyframes bellSwing {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-22deg); }
+  45% { transform: rotate(18deg); }
+  70% { transform: rotate(-9deg); }
+}
+.bell-note { margin: 10px 0 0; font-size: 11px; color: #8f8270; letter-spacing: .04em; }
+
+/* 占い中 */
+.divining { text-align: center; padding: 34px 10px 26px; }
+.divining__dots { display: inline-flex; gap: 9px; margin-bottom: 14px; }
+.divining__dots i {
+  width: 7px; height: 7px;
+  background: var(--gold);
+  border-radius: 50%;
+  display: block;
+  animation: dotPulse 1.1s infinite ease-in-out;
+  box-shadow: 0 0 12px rgba(212, 175, 55, .6);
+}
+.divining__dots i:nth-child(2) { animation-delay: .16s; }
+.divining__dots i:nth-child(3) { animation-delay: .32s; }
+@keyframes dotPulse {
+  0%, 100% { opacity: .25; transform: scale(.75); }
+  50% { opacity: 1; transform: scale(1); }
+}
+.divining p { margin: 0; font-family: var(--serif); font-size: 14px; letter-spacing: .18em; color: #cbb894; }
+
+/* ---------------- 相性 ---------------- */
+.ring { display: grid; place-items: center; margin: 4px 0 10px; position: relative; }
+.ring svg { width: 158px; height: 158px; transform: rotate(-90deg); }
+.ring__track { fill: none; stroke: rgba(140, 110, 60, .16); stroke-width: 7; }
+.ring__fill {
+  fill: none;
+  stroke: url(#ringGold);
+  stroke-width: 7;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1.1s cubic-bezier(.22, .61, .36, 1);
+}
+.ring__num {
+  position: absolute;
+  text-align: center;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  line-height: 1.1;
+}
+.ring__num b {
+  display: block;
+  font-family: var(--serif);
+  font-size: 42px;
+  letter-spacing: .02em;
+  color: #1d1811;
+  font-weight: 600;
+}
+.ring__num b i { font-style: normal; font-size: 17px; color: #7a6a55; margin-left: 1px; }
+.ring__num span { display: block; font-size: 9.5px; letter-spacing: .2em; color: #8a7860; margin-top: 2px; }
+.grade {
+  text-align: center;
+  font-family: var(--serif);
+  font-size: 20px;
+  letter-spacing: .18em;
+  color: #a4482f;
+  font-weight: 600;
+  margin: 2px 0 4px;
+}
+.grade small { display: block; font-family: var(--sans); font-size: 10px; letter-spacing: .16em; color: #8a7860; margin-top: 3px; }
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 6px;
+  margin: 14px 0 4px;
+  padding: 12px 8px;
+  border-top: 1px solid rgba(140, 110, 60, .18);
+  border-bottom: 1px solid rgba(140, 110, 60, .18);
+}
+.pair__side { text-align: center; min-width: 0; }
+.pair__side b {
+  display: block;
+  overflow-wrap: anywhere;
+  font-family: var(--serif);
+  font-size: 19px;
+  letter-spacing: .06em;
+  color: #1d1811;
+  font-weight: 600;
+}
+.pair__side span { display: block; font-size: 10px; color: #7a6a55; letter-spacing: .06em; margin-top: 2px; }
+.pair__mid {
+  font-family: var(--serif);
+  font-size: 16px;
+  color: #c9a233;
+  padding: 0 4px;
+}
+/* ---------------- footer ---------------- */
+.foot {
+  padding: 26px 16px calc(34px + env(safe-area-inset-bottom));
+  border-top: 1px solid rgba(212, 175, 55, .14);
+  margin-top: 26px;
+  text-align: center;
+}
+.foot p { margin: 0 0 6px; font-size: 10.5px; color: #7c7161; letter-spacing: .08em; line-height: 1.9; }
+.foot .brand { font-family: var(--serif); font-size: 13px; color: #b7a684; letter-spacing: .3em; margin-bottom: 8px; }
+
+/* ---------------- wide ---------------- */
+@media (max-width: 359px) {
+  .tab__label { font-size: 12px; letter-spacing: .04em; }
+  .tab__sub { font-size: 8.5px; }
+  .tabs { padding: 8px 6px; gap: 4px; }
+  .panel { padding: 18px 12px 8px; }
+  .paper { padding: 20px 13px 22px; }
+  .pillar__char { font-size: 26px; }
+}
+
+@media (min-width: 760px) {
+  .reads { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; }
+  .cats { grid-template-columns: repeat(4, 1fr); }
+  .paper { padding: 28px 26px 30px; }
+  .pillars { gap: 10px; }
+  .pillar__char { font-size: 38px; }
+  .keys { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (min-width: 900px) {
+  .shell {
+    display: grid;
+    grid-template-columns: minmax(340px, 462px) minmax(0, 1fr);
+    align-items: start;
+    min-height: 100vh;
+  }
+  .hero {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100dvh;
+  }
+  .hero__img { object-position: 50% 30%; }
+  .sign { top: 22px; left: 22px; }
+  .sign__big { font-size: 26px; }
+  .speech { left: 18px; right: 18px; bottom: 24px; }
+  .main-col { border-left: 1px solid rgba(212, 175, 55, .16); min-height: 100vh; display: flex; flex-direction: column; }
+  .main-col > main { flex: 1; }
+  .tabs { grid-template-columns: repeat(3, minmax(0, 230px)); justify-content: start; }
+  .tabs { padding: 12px 24px; gap: 8px; }
+  .panel { padding: 34px 40px 10px; max-width: 1040px; }
+  .form { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; align-items: start; }
+    .form .hint { grid-column: 1 / -1; margin-bottom: 6px; }
+  .form .btn { grid-column: 1 / -1; max-width: 320px; }
+  .field--wide { grid-column: 1 / -1; }
+  .bell-btn { max-width: 380px; margin: 0 auto; }
+  .amulet { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 20px; text-align: left; align-items: center; padding: 18px 22px; }
+  .amulet canvas { margin: 0; }
+  .amulet .btn { margin: 0; }
+  .amulet__body h4 { font-size: 16px; }
+  .paper__title { font-size: 28px; }
+}
+
+@media (min-width: 1280px) {
+  .panel { padding: 40px 56px 14px; }
+  .hero { }
+  .pillar__char { font-size: 44px; }
+}
+
+/* ---------------- motion ---------------- */
+@keyframes heroShake {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.002); }
+  10% { transform: translate3d(-3px, 1px, 0) scale(1.004); }
+  25% { transform: translate3d(4px, -2px, 0) scale(1.006); }
+  40% { transform: translate3d(-3px, 2px, 0) scale(1.004); }
+  55% { transform: translate3d(2px, -1px, 0) scale(1.003); }
+  70% { transform: translate3d(-1px, 1px, 0) scale(1.002); }
+  85% { transform: translate3d(1px, 0, 0) scale(1.002); }
+}
+.hero.is-ringing .hero__img { animation: heroShake .95s ease-in-out both; }
+.hero.is-ringing .hero__flash { animation: heroFlash 1.15s ease-out both; }
+@keyframes heroFlash {
+  0% { opacity: 0; }
+  16% { opacity: .95; }
+  60% { opacity: .28; }
+  100% { opacity: 0; }
+}
+.hero.is-ringing .speech { box-shadow: 0 0 0 1px rgba(212, 175, 55, .6), 0 20px 44px rgba(201, 74, 56, .28); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  .bar-fill { transition: none; }
+}
+
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="hero" id="hero">
+    <img class="hero__img" id="heroImg" src="fortuneteller.png" alt="月下堂の巫女（ムーダン）・白月が、扇と鈴を手にこちらを見ている">
+    <div class="hero__veil"></div>
+    <div class="hero__flash" aria-hidden="true"></div>
+
+    <div class="sign" aria-label="韓国占いの館 月下堂">
+      <span class="sign__small">韓国占いの館</span>
+      <span class="sign__big">月下堂</span>
+      <span class="sign__seal" aria-hidden="true">占</span>
+    </div>
+
+    <div class="speech" role="status" aria-live="polite">
+      <p class="speech__who"><i aria-hidden="true"></i>白月<span class="en">ペグォル</span>｜月下堂のムーダン</p>
+      <p class="speech__text" id="speechText">ようこそ、月下堂へ。…そこに座って。顔を見せてごらん。何から見ていこうか。</p>
+    </div>
+  </aside>
+
+  <div class="main-col">
+    <nav class="tabs" role="tablist" aria-label="占いの種類">
+      <button class="tab" id="tab-saju" role="tab" aria-selected="true" aria-controls="panel-saju" data-tab="saju">
+        <span class="tab__icon" aria-hidden="true">🏮</span>
+        <span class="tab__label">四柱推命</span>
+        <span class="tab__sub">生まれた柱を読む</span>
+      </button>
+      <button class="tab" id="tab-shinjeom" role="tab" aria-selected="false" aria-controls="panel-shinjeom" data-tab="shinjeom" tabindex="-1">
+        <span class="tab__icon" aria-hidden="true">🔮</span>
+        <span class="tab__label">ムーダン神占</span>
+        <span class="tab__sub">鈴に問う</span>
+      </button>
+      <button class="tab" id="tab-gunghap" role="tab" aria-selected="false" aria-controls="panel-gunghap" data-tab="gunghap" tabindex="-1">
+        <span class="tab__icon" aria-hidden="true">💘</span>
+        <span class="tab__label">相性占い</span>
+        <span class="tab__sub">二人の縁を測る</span>
+      </button>
+    </nav>
+
+    <main>
+      <!-- ======== 四柱推命 ======== -->
+      <section class="panel" id="panel-saju" role="tabpanel" aria-labelledby="tab-saju">
+        <div class="panel__head">
+          <p class="kicker">四柱推命・サジュ</p>
+          <h2>生まれた瞬間の、四つの柱</h2>
+          <p class="lede">生年月日と時刻から、年・月・日・時の四柱を立て、五行のバランスを読みます。二十四節気と干支で組む、本式の四柱推命です。時刻がわからなくても大丈夫。</p>
+        </div>
+
+        <form class="form" id="sajuForm" novalidate>
+          <div class="field field--wide">
+            <label for="birthDate">生年月日</label>
+            <input type="date" id="birthDate" name="birth" min="1900-01-01" max="2026-12-31" autocomplete="bday">
+          </div>
+          <div class="field">
+            <label for="birthTime">出生時刻</label>
+            <select id="birthTime" name="time"></select>
+          </div>
+          <div class="field">
+            <span class="field__label" id="genderLabel">性別</span>
+            <div class="seg" role="group" aria-labelledby="genderLabel">
+              <button type="button" class="seg__btn is-on" data-gender="f" aria-pressed="true">女性</button>
+              <button type="button" class="seg__btn" data-gender="m" aria-pressed="false">男性</button>
+            </div>
+          </div>
+          <p class="hint" id="sajuErr" role="status"></p>
+          <button class="btn" type="submit">運命をひらく</button>
+        </form>
+
+        <div class="out" id="sajuOut" aria-live="polite"></div>
+      </section>
+
+      <!-- ======== 神占 ======== -->
+      <section class="panel" id="panel-shinjeom" role="tabpanel" aria-labelledby="tab-shinjeom" hidden>
+        <div class="panel__head">
+          <p class="kicker">ムーダン神占・シンジョム</p>
+          <h2>鈴に問う、今日の卦</h2>
+          <p class="lede">心にあることをひとつ選んで。鈴を鳴らしたら、あとは白月に任せて。韓国のムーダンが降ろす卦は、甘くないけれど、必ず帰り道を教えてくれます。</p>
+        </div>
+
+        <div class="obirth" id="oracleBirthBox">
+          <div class="obirth__row">
+            <label class="obirth__label" for="oracle-birth">生年月日<span>任意</span></label>
+            <input type="date" id="oracle-birth" name="oracle-birth" min="1900-01-01" max="2026-12-31" autocomplete="bday" aria-describedby="oracleBirthNote">
+          </div>
+          <p class="obirth__note" id="oracleBirthNote">生年月日を入れると、あなたの四柱の気運に合わせて神占を読み解きます。</p>
+          <p class="obirth__state" id="oracleBirthState" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="cats" id="cats" role="group" aria-label="悩みの分野">
+          <button class="cat" type="button" data-cat="love" aria-pressed="true"><b>恋愛・復縁</b><small>縁と、相手の心</small></button>
+          <button class="cat" type="button" data-cat="work" aria-pressed="false"><b>仕事・転職</b><small>行くか、待つか</small></button>
+          <button class="cat" type="button" data-cat="money" aria-pressed="false"><b>金運・転機</b><small>入る、出る、変わる</small></button>
+          <button class="cat" type="button" data-cat="people" aria-pressed="false"><b>対人関係</b><small>あの人との距離</small></button>
+        </div>
+
+        <div class="bell-zone">
+          <button class="bell-btn" type="button" id="ringBtn">
+            <span class="bell-btn__bell" aria-hidden="true">🔔</span>鈴を鳴らして占う
+          </button>
+          <p class="bell-note">鈴は、一度きり。もう一度鳴らすと、次の卦が下ります。</p>
+        </div>
+
+        <div class="out" id="shinjeomOut" aria-live="polite"></div>
+      </section>
+
+      <!-- ======== 相性 ======== -->
+      <section class="panel" id="panel-gunghap" role="tabpanel" aria-labelledby="tab-gunghap" hidden>
+        <div class="panel__head">
+          <p class="kicker">韓国式相性占い・クンハプ</p>
+          <h2>縁は、重さがある</h2>
+          <p class="lede">二人の生まれた日から、日主の五行と地支の関係を重ねます。相生か相剋か、それとも同じ気か。韓国の宮合は、点数より「どう付き合うか」を教える占いです。</p>
+        </div>
+
+        <form class="form" id="gunghapForm" novalidate>
+          <div class="field field--wide">
+            <label for="gA">あなたの生年月日</label>
+            <input type="date" id="gA" name="a" min="1900-01-01" max="2026-12-31">
+          </div>
+          <div class="field">
+            <label for="gAName">呼び名（なくてもいい）</label>
+            <input type="text" id="gAName" maxlength="12" placeholder="例：わたし" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="gATime">出生時刻</label>
+            <select id="gATime"></select>
+          </div>
+
+          <div class="field field--wide">
+            <label for="gB">お相手の生年月日</label>
+            <input type="date" id="gB" name="b" min="1900-01-01" max="2026-12-31">
+          </div>
+          <div class="field">
+            <label for="gBName">お相手の呼び名</label>
+            <input type="text" id="gBName" maxlength="12" placeholder="例：あの人" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="gBTime">お相手の出生時刻</label>
+            <select id="gBTime"></select>
+          </div>
+
+          <p class="hint" id="gunghapErr" role="status"></p>
+          <button class="btn" type="submit">縁を測る</button>
+        </form>
+
+        <div class="out" id="gunghapOut" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p class="brand">月下堂</p>
+      <p>ソウル・北村の路地から来た、韓国式の占い館。<br>四柱推命／ムーダン神占／宮合 ― すべて節気と干支にもとづいて組み立てています。</p>
+      <p>占いは、生きるための娯楽です。医療・法律・投資の判断は、必ず専門家に相談してください。</p>
+    </footer>
+  </div>
+</div>
+
+<script>
+/* ==============================================================
+   月下堂 — 韓国占いの館
+   四柱推命 / ムーダン神占 / 韓国式相性占い
+   ============================================================== */
+(function () {
+  'use strict';
+
+  /* ---------------- 基本データ ---------------- */
+  var STEMS = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
+  var STEM_KANA = ['きのえ', 'きのと', 'ひのえ', 'ひのと', 'つちのえ', 'つちのと', 'かのえ', 'かのと', 'みずのえ', 'みずのと'];
+  var BRANCHES = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+  var BRANCH_KANA = ['ね', 'うし', 'とら', 'う', 'たつ', 'み', 'うま', 'ひつじ', 'さる', 'とり', 'いぬ', 'い'];
+  var STEM_EL = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4];
+  var STEM_YANG = [1, 0, 1, 0, 1, 0, 1, 0, 1, 0];
+  var BRANCH_EL = [4, 2, 0, 0, 2, 1, 1, 2, 3, 3, 2, 4];
+  var EL_JA = ['木', '火', '土', '金', '水'];
+  var EL_KANA = ['もく', 'か', 'ど', 'こん', 'すい'];
+  var SEASON = ['大雪', '小寒', '立春', '啓蟄', '清明', '立夏', '芒種', '小暑', '立秋', '白露', '寒露', '立冬'];
+  var GEN = [1, 2, 3, 4, 0]; // 木→火→土→金→水→木
+  var CTRL = [2, 3, 4, 0, 1]; // 木剋土, 火剋金, 土剋水, 金剋木, 水剋火
+  var LIUHE = { 0: 1, 1: 0, 2: 11, 11: 2, 3: 10, 10: 3, 4: 9, 9: 4, 5: 8, 8: 5, 6: 7, 7: 6 };
+  var SANHE = {
+    0: [4, 8], 4: [0, 8], 8: [0, 4],
+    1: [5, 9], 5: [1, 9], 9: [1, 5],
+    2: [6, 10], 6: [2, 10], 10: [2, 6],
+    3: [7, 11], 7: [3, 11], 11: [3, 7]
+  };
+
+  /* 日主（十干） */
+  var DM = [
+    { title: '大樹', text: 'まっすぐ伸びる大樹のような人。上へ上へと向かう力があり、頼られると断れない。曲がるのが苦手で、損をすることもあるけれど、その姿勢を周りはちゃんと見ている。' },
+    { title: '草花', text: 'しなやかな草花のような人。風に逆らわず、けれど根はどこよりも深い。誰かのために形を変えられる柔らかさが、あなたのいちばんの武器。' },
+    { title: '太陽', text: '太陽のような人。隠しごとができず、明るさでその場を照らす。エネルギーの波が大きいぶん、燃え尽きる前に休むことを覚えると、もっと遠くまで行ける。' },
+    { title: '灯火', text: '灯火のような人。小さくても消えない光で、近くにいる人の顔をそっと照らす。情が深く、一度灯した火は簡単には消せない。' },
+    { title: '山', text: '山のような人。どっしりと構え、簡単には動かない。その安定感が周りの拠りどころになる。動くときは山が動くとき——覚悟が決まれば早い。' },
+    { title: '田畑', text: 'よく耕された田畑のような人。与えられた場所で、黙って実りを育てる。面倒見がよく、気づけば誰かの世話を焼いている。' },
+    { title: '刀', text: '刃のような人。白黒をはっきりさせたがり、決めたら迷わない。その鋭さは人を傷つけることもあるが、守るときには誰よりも強い。' },
+    { title: '宝石', text: '宝石のような人。繊細で美意識が高く、妥協を許さない。傷つきやすいのは、それだけ磨かれているから。あなたの価値は、見る人を選ぶ。' },
+    { title: '大河', text: '大河のような人。広く、深く、どこへでも流れていく。束縛を嫌い、自由を愛する。その包容力で、多くの人があなたの岸に寄ってくる。' },
+    { title: '雨露', text: '雨露のような人。静かに降りて、気づけばすべてを潤している。目立たないところで人を助け、よく察する。その繊細さは、隠れた才能。' }
+  ];
+
+  /* 季節（月支）の一言 */
+  var SEASON_TEXT = [
+    '真冬生まれ。夜の長さを知っている人で、静けさの中に強いものを持つ。',
+    '冬の終わり生まれ。凍った土の下で、もう次の芽を準備している。',
+    '早春生まれ。まだ寒さの残る中で、最初に顔を出す芽のような人。',
+    '春の盛り生まれ。花が開くように、人を惹きつける華がある。',
+    '土用の春生まれ。貯める力と、切り替える力の両方を持つ。',
+    '初夏生まれ。熱を帯びて、まっすぐに進む。止まるのが苦手。',
+    '夏の頂点生まれ。いちばん明るく、いちばん耗りやすい。休み方が上手くなると強い。',
+    '晩夏生まれ。熟れて、甘くなる季節の人。人を和ませる力がある。',
+    '初秋生まれ。刃を研ぐように、頭が切れる。判断が早い。',
+    '秋の盛り生まれ。実りを選ぶ目がある。何を残し、何を捨てるかを知っている。',
+    '晩秋生まれ。守るべきものを、ちゃんと知っている人。',
+    '初冬生まれ。深く静かで、底に力がある。慌てない強さ。'
+  ];
+
+  /* 五行 */
+  var EL = [
+    { color: '緑・青', dir: '東', num: '3・8', item: '観葉植物', act: '朝の光を浴びて十分歩くこと', low: '木が薄いあなたは、芽を育てる力が課題。新しいことを一つだけ始めて、毎朝水をやるように続ける。', high: '木が強すぎるあなたは、考えすぎて動けなくなることがある。まず一つ決めて、体を動かすこと。' },
+    { color: '赤・朱', dir: '南', num: '2・7', item: 'キャンドル', act: '人と会って、声を出して笑うこと', low: '火が薄いあなたは、情熱と表現を足すと運が動く。人前で話す、明るい色を身につける、灯りをともす。', high: '火が強すぎるあなたは、燃え尽きやすい。休む時間を、先に予定に入れてしまおう。' },
+    { color: '黄・山吹', dir: '中央', num: '5・10', item: '陶器の器', act: '生活の時間を決めて、同じリズムで過ごすこと', low: '土が薄いあなたは、続ける力と安心の土台を育てたい。起きる時間を決める、部屋の真ん中を整える。', high: '土が強すぎるあなたは、抱え込みやすい。人に渡せるものは、渡してしまって。' },
+    { color: '白・銀', dir: '西', num: '4・9', item: '金属の小物', act: '持ち物を一つ、手放すこと', low: '金が薄いあなたは、決断と整理が鍵。持ち物を減らす、金属の小物を持つ、言い訳を一つ捨てる。', high: '金が強すぎるあなたは、白黒つけたがる。グレーのまま置いておく練習を。' },
+    { color: '黒・紺', dir: '北', num: '1・6', item: 'ガラスのコップ', act: '夜にひとり、考える時間をつくること', low: '水が薄いあなたは、柔らかさと知恵を足すと流れが良くなる。水音のする場所へ行く、紺を身につける、夜にひとり考える。', high: '水が強すぎるあなたは、流されやすい。月に一度は、自分の軸を紙に書いて。' }
+  ];
+
+  /* 十神 */
+  var GOD = {
+    '比肩': {
+      gloss: '自立と競争',
+      y26: '自分と向き合う年。誰かと比べるより、自分のペースを守ったほうが伸びる。仲間との距離感が、今年の運を決める。',
+      y27: '地に足がつく年。去年広げたものを、自分の手に戻して育てる時期。ひとりで抱えず、同じ方向を向く人と組むと強い。',
+      love: '対等でいたい気持ちが強くなる年。引くところは引くと、相手が寄ってくる。ひとりの時間も、大切にしていい。',
+      money: '収入は横ばいでも、支出を自分で握れる年。人に合わせた出費を減らすだけで、手元が変わる。',
+      work: '自分の仕事を極める年。新しいことを足すより、すでに持っている技術を磨くほうが評価につながる。'
+    },
+    '劫財': {
+      gloss: '競争と義理',
+      y26: '人が動かす年。頼まれごとが増え、気づけば自分の時間が削られている。断る練習が、そのまま運気の調整になる。',
+      y27: '縁が濃くなる年。義理と情に流されやすいが、その濃さが財布も緩ませる。使うなら人のため——それが巡って返ってくる。',
+      love: '友情と恋の境目が揺れやすい。誰かを取る取られるの場面では、取り繕わず素直に言ったほうが勝つ。',
+      money: '付き合いで散りやすい年。割り勘、貸し借り、奢り——線を引くことが、そのまま貯金になる。',
+      work: 'チームで動くと運が回る年。ひとりで抱え込むと空回りする。役割を分けて、任せる勇気を。'
+    },
+    '食神': {
+      gloss: '表現と実り',
+      y26: '実りを受け取る年。頑張ることより、楽しむことが運を呼ぶ。食べる、笑う、作る——そういう時間が金運まで連れてくる。',
+      y27: '表現が実になる年。去年蒔いた種が、形になって見える。発信、作品、料理——外に出したものが評価につながる。',
+      love: '笑顔がいちばん強い年。気取らない姿が魅力になる。一緒に食べて笑える相手なら、長く続く。',
+      money: '楽しみにお金を使うと、巡って返る年。ただし、食べすぎ買いすぎには注意。満足の線を決めておくこと。',
+      work: '発信が仕事になる年。SNSでもnoteでも、外に出したものが次の依頼を連れてくる。完璧より、届けること。'
+    },
+    '傷官': {
+      gloss: '才能と反発',
+      y26: '才能が外に出る年。言いたいことが言えるし、見せられる。ただし言葉が刃にならないよう、一拍おいてから口を開いて。',
+      y27: '自分を変える年。凝り固まったやり方を手放すと、道が開ける。批判より提案を。それが今年の合言葉。',
+      love: '惹かれるのも早いが、醒めるのも早い。相手の欠点を探すより、自分の言葉の温度を上げて。',
+      money: '稼ぐ力は上がるが、使い方も荒くなる。副業や表現が実を結ぶ一方、衝動買いの言い訳も上手くなる。',
+      work: '腕が試される年。批判や意見が通りやすいが、言い方ひとつで敵も作る。提案とセットで話して。'
+    },
+    '偏財': {
+      gloss: '拡がりと機会',
+      y26: '人と場が広がる年。思いがけない誘いが来る。目の前の損得より、縁を残すことを選ぶと、あとで効いてくる。',
+      y27: '流れが速い年。チャンスは来るが、留まらない。決めるのが早い人ほど取れる年。迷っている間に、次の波が来る。',
+      love: '出会いの数が増える年。軽い縁も多いが、その中に本命が混ざっている。断らずに会ってみて。',
+      money: '臨時収入や思わぬ話が来る年。ただし一発を狙うより、小さく試して当てるほうが向いている。',
+      work: '人脈が仕事を運ぶ年。社外の人、久しぶりの連絡先——顔を出すだけで話が転がる。断らずに会って。'
+    },
+    '正財': {
+      gloss: '安定と蓄積',
+      y26: '積み上げる年。派手さはないが、確実に残る。貯める、整える、続ける——地味な行いが一年後の差になる。',
+      y27: '実りの確定する年。コツコツやってきたことが、数字になって返ってくる。増やすより、守りを固めると吉。',
+      love: '安定を選ぶ年。派手な相手より、約束を守る人。結婚や同居の話が出るなら、前向きに受けて。',
+      money: '貯蓄に最適の年。固定費の見直し、積立の開始——今年始めた仕組みが、来年効いてくる。',
+      work: '堅実に積む年。地味な作業こそ評価される。締め切りと数字を守れば、信頼が残る。'
+    },
+    '偏官': {
+      gloss: '圧と決断',
+      y26: '試される年。プレッシャーがかかる場面が増えるが、それは成長の合図。逃げずに一歩踏み込んだ人から、景色が変わる。',
+      y27: '踏ん張りの年。圧はかかるが、去年よりあなたは強い。ここで逃げなければ、肩書きが一つ上がる。',
+      love: '強く引かれる年。ドキドキする相手ほど、危うさも一緒に連れてくる。勢いだけで決めないこと。',
+      money: '大きく動かしたくなる年。投資や独立の話が来たら、数字を三度確認してから。勢いは味方だが、根拠も要る。',
+      work: '勝負の年。難しい案件、責任の重い仕事が回ってくる。断らなければ、あなたのランクが一つ上がる。'
+    },
+    '正官': {
+      gloss: '責任と評価',
+      y26: '評価される年。責任ある立場や、人から見られる役割が回ってくる。姿勢ひとつで、この先の信用が決まる。',
+      y27: '格が上がる年。礼儀と段取りが、そのまま評価になる。目上の人との縁が、来年の扉を開ける。',
+      love: '真面目な縁が来る年。紹介や仕事つながりからの出会いが良い。誠実さが、そのまま魅力になる。',
+      money: '収入の土台が固まる年。昇給、契約、条件の見直しは今年がチャンス。遠慮なく交渉して。',
+      work: '立場が固まる年。昇進、役職、対外的な役割の話が出やすい。礼儀と段取りを怠らなければ大丈夫。'
+    },
+    '偏印': {
+      gloss: '直感と孤独',
+      y26: '内側が深まる年。人混みより、ひとりの時間で力が湧く。直感がよく当たるので、理屈より先に浮かんだほうを選んで。',
+      y27: '学び直しの年。資格、勉強、ひとりで考える時間が実を結ぶ。人に説明できるまで腹落ちさせると最強。',
+      love: '恋に距離を置きたくなる年。それでも、ひとりでいる時間を相手に説明できれば、関係は深くなる。',
+      money: 'お金より時間を買う年。学びや道具への出費は、回り回って収入になる。ただし、こだわりすぎの散財に注意。',
+      work: 'ひとりで深める年。研究、企画、資格——集中した時間がそのまま武器になる。人に説明する練習も忘れずに。'
+    },
+    '正印': {
+      gloss: '学びと保護',
+      y26: '守られる年。学び、癒やし、助けられることが多い。誰かに頼るのは弱さではなく、今年の正しい使い方。',
+      y27: '守りが固まる年。家族や古い縁が支えになる。新しいことより、すでにあるものを大切にすると、心が満ちる。',
+      love: '守られたい、甘えたい年。弱さを見せられる相手こそ、あなたの本命。無理に強がらないで。',
+      money: '守ってもらえる年。援助や保険、制度の見直しが吉。もらい上手が、今年の金運の鍵。',
+      work: '教わる年。先輩や師匠の言葉が、数年後の武器になる。素直に聞く人が、いちばん伸びる。'
+    }
+  };
+
+  /* 神占 */
+  var ORACLES = {
+    love: [
+      {
+        title: '月の満ちる卦', tag: '待てば吉',
+        body: '縁はまだ終わっていない。けれど、あなたが先に動くと月は欠ける。向こうから一歩来るのを待ちなさい。待てないなら、連絡は一度だけ。それ以上は、あなたの値打ちを下げるよ。',
+        act: '今夜はスマホを伏せて、相手のいいところを一つだけ思い出す。',
+        care: '夜中の長文は送らないこと。朝になったら、半分は要らなくなる。'
+      },
+      {
+        title: '渡し舟の卦', tag: '漕ぐより待て',
+        body: '二人の間には、まだ川がある。渡るのが向こうでもいい。けれど、あなたばかりが舟を漕ぐ恋は、いつか腕が疲れる。今の関係があなたを満たしているか、一度数えてごらん。',
+        act: '一週間、相手からの連絡を待つ。来たら、短く明るく返す。',
+        care: '「私ばかり」という言葉は、口にした瞬間に相手を遠ざける。'
+      },
+      {
+        title: '石の下の芽の卦', tag: '捨てれば吉',
+        body: '終わった恋の下で、次の芽がもう動いている。あなたはまだ、土をかぶせているだけ。泣くなら今日まで。明日からは外に出て、日を浴びなさい。',
+        act: 'いつもと違う道を、一度だけ歩いてみる。',
+        care: '昔の写真を見返すのは、一日十分まで。'
+      },
+      {
+        title: '灯を継ぐ卦', tag: '言葉にせよ',
+        body: '長く続いている縁ほど、火が小さくなっている。消えたのではない、灯し方が変わっただけ。言葉にしないと、相手は気づかないよ。',
+        act: '「ありがとう」を一つ、理由をつけて伝える。',
+        care: '不満を溜めてから言うと、相手には爆発に聞こえる。'
+      }
+    ],
+    work: [
+      {
+        title: '風を待つ卦', tag: '今は待て',
+        body: '今は動く時じゃない。風はまだ来ていない。じっとしているようで、実は準備の時期。ここで焦って動くと、同じ場所に戻ってくるよ。',
+        act: '今の仕事の不満を、紙に書いて捨てる。誰にも見せなくていい。',
+        care: '勢いでの退職届は、三晩寝かせてから。'
+      },
+      {
+        title: '扉の開く卦', tag: '動けば吉',
+        body: '扉はもう開いている。あなたが開いていないと思っているだけ。声をかければ、向こうは驚くほどあっさり通してくれる。遠慮が、いちばんの敵だよ。',
+        act: '気になっていた人に、今日中に一つだけ連絡する。',
+        care: '「どうせ無理」を口に出すと、その通りになる。'
+      },
+      {
+        title: '石段の卦', tag: '一歩ずつ',
+        body: '一歩ずつしか上がれない道を、あなたは選んでいる。遠回りに見えるが、この石段は他の誰も持っていない。焦るな。足元は、ちゃんと固い。',
+        act: '三年後の自分に、今の仕事をどう説明するか書いてみる。',
+        care: '人の成功と比べる時間は、自分の運を削る。'
+      },
+      {
+        title: '雨上がりの卦', tag: 'もう少し',
+        body: '降るだけ降ったあとの空は、いちばん澄んでいる。今の苦しさは、終わりに近い証拠。あと少し。傘をたたむのは、もう少し先だよ。',
+        act: '今日は早く寝る。それだけで運は戻る。',
+        care: '疲れている時の決断は、八割方あとで後悔する。'
+      }
+    ],
+    money: [
+      {
+        title: '実りの卦', tag: '穴を塞げ',
+        body: '入るものは入る年。ただし、こぼれている場所がある。財布ではなく、人間関係で。奢りすぎ、貸しすぎ、笑って済ませすぎ。そこを塞げば、手元は変わる。',
+        act: '今月の固定費を一つ、見直す。解約でもいい。',
+        care: '「今だけ」「限定」の文字で、財布を開かないこと。'
+      },
+      {
+        title: '種銭の卦', tag: '小さく始めよ',
+        body: '大きな話が来ても、今のあなたには種銭が足りない。無理に掴むと、指から落ちる。小さく始めて、当たったら増やす。それが順番だよ。',
+        act: '一ヶ月、使わないお金を別の口座へ移す。',
+        care: '借りて増やす話は、九割が罠。'
+      },
+      {
+        title: '流れの変わる卦', tag: '耳を澄ませ',
+        body: '金の流れが変わる時は、静かに来る。宝くじではなく、誰かの一言。その一言を、聞き流さないこと。',
+        act: '久しぶりの人からの連絡には、必ず返す。',
+        care: '儲け話を人に話すと、運が漏れる。'
+      },
+      {
+        title: '蔵の卦', tag: '足りている',
+        body: 'もう十分持っているのに、足りないと思っている。蔵を開けて、数えてごらん。あなたは思うより、豊かだよ。',
+        act: '今持っているものを三つ書いて、「足りている」と声に出す。',
+        care: '人と比べる財布は、いつも空に見える。'
+      }
+    ],
+    people: [
+      {
+        title: '鏡の卦', tag: '認めれば軽くなる',
+        body: 'あなたが気にしている人は、あなたの鏡。その人のどこが嫌か、よく見て。たぶん、あなた自身にもある。認めれば、関係は軽くなる。',
+        act: '嫌だと思った相手の、いいところを一つ探す。',
+        care: '陰口は、必ず本人の耳に届く。この館の神様も聞いているよ。'
+      },
+      {
+        title: '囲いの卦', tag: '全員は無理',
+        body: 'あなたは優しすぎる。みんなを囲い込もうとするから、自分が疲れる。全員と仲良くする必要はない。大切な三人を、大切にすればいい。',
+        act: '今週、一度だけ断る練習をする。',
+        care: '無理な約束を、その場で返事しないこと。'
+      },
+      {
+        title: '別れ道の卦', tag: '追うな',
+        body: '離れていく人がいる。それはあなたが悪いからじゃない。季節が変わっただけ。追わないこと。追うほど、縁は遠くなる。',
+        act: '連絡先を消す勇気がなければ、通知だけ切る。',
+        care: '別れを、自分の価値のせいにしないこと。'
+      },
+      {
+        title: '橋の卦', tag: '一言だけ',
+        body: 'あなたとあの人の間に、橋がかかりかけている。渡るのはあなたでもいい。ただし、相手も渡ってくる橋でないと、片側だけ崩れる。',
+        act: '謝りたい人がいるなら、一言だけ送る。長く書かない。',
+        care: '正しさを証明しようとすると、人は離れる。'
+      }
+    ]
+  };
+
+  /* 神占・日主の五行別ことば（五行 × 悩み4種） */
+  var ORACLE_EL = [
+    { // 木
+      speech: {
+        love: '木のあんたが、恋で根を張りすぎてる。動かない根は、腐るよ。',
+        work: '木のあんたは、上へ行きたがる。けど今は、根を張る時期だよ。',
+        money: '木のあんたの金は種だ。花に使うな、土に埋めなさい。',
+        people: '木のあんたは、みんなの日陰になりたがる。日陰は、自分が枯れたら作れないよ。'
+      },
+      advice: {
+        love: '待つことが愛情だと思っているね。けれど、芽は自分で向きを決めないと、日陰で曲がったまま太れない。相手の返事を待つ時間より、自分がどうしたいかを先に決めなさい。決めた人は、待たれても魅力が減らない。',
+        work: '伸びたい気持ちが先に立って、土台を飛ばしがち。今の場所で一つ、誰にも負けない手順を決めて、三ヶ月続けなさい。それが根になる。転職の話は、根が張れてからでも遅くない。',
+        money: '増やすより、育てる金の使い方が向いている。学び、道具、体の手入れ——三年後に効くものにだけ出しなさい。流行りの儲け話に乗ると、根ごと抜かれるよ。',
+        people: '人の世話を焼くのが癖だね。けれど、あんたが倒れたら、同じことをしてくれる人はそういない。今の関係で一つだけ、面倒を見るのをやめなさい。それで離れる人は、最初から縁じゃない。'
+      },
+      act: {
+        love: '下書きのメッセージを三行だけ書いて、今日中に送る。',
+        work: '「これは自分の型」と言える作業を一つ、紙に書く。',
+        money: '今月、三千円だけ「育てる」用途に分けて、別に取っておく。',
+        people: '今週、頼まれごとを一つ、理由をつけずに断る。'
+      }
+    },
+    { // 火
+      speech: {
+        love: '火のあんたが、恋で燃えすぎてる。相手が薪かどうか、見た？',
+        work: '火のあんたは目立ちたがり。悪いことじゃない。けど、灯は油が切れたら終わるよ。',
+        money: '火のあんたの財布は、口が開いてる。閉めるのは、あんただし。',
+        people: '火のあんたは場を明るくする。けど、笑顔で隠してるものを、あんた自身が知ってるだろ。'
+      },
+      advice: {
+        love: '好きになると一直線。けれどその熱は、相手を照らすか、焦がすかのどちらかだよ。相手の返事の速さで火加減を決めなさい。返ってこないところに火を足すのは、焼け石に水だ。',
+        work: '短期集中で一気にやる力は本物。だが、燃え尽きたあとの空白が長い。締め切りから逆算して、休む時間を先に予定に入れなさい。それだけで、評価は最後まで残る。',
+        money: '勢いで使う。特に、人に見せるため、気分を上げるために使う。今月は買う前に一晩置きなさい。翌朝まだ欲しかったら買っていい。八割は要らなくなる。',
+        people: '輪の中心にいるのに、本音を言える相手が少ない。それは強さじゃなくて、防具だよ。今月は一人だけ、弱音を吐いていい相手を決めなさい。'
+      },
+      act: {
+        love: '送ったら次の返事まで待つ。二通目は送らない。',
+        work: '今日の作業を二つに割って、間に十五分の休みを入れる。',
+        money: 'カートに入れたまま、明日まで寝かせる。',
+        people: '愚痴を言える相手を一人思い浮かべて、短く連絡する。'
+      }
+    },
+    { // 土
+      speech: {
+        love: '土のあんたは、相手の都合を耕しすぎる。自分の畑は、荒れてないかい。',
+        work: '土のあんたは動かない。動かないのが強みの日と、逃げの日がある。',
+        money: '土のあんたは貯めるのは上手。溜めすぎた土は、固まるよ。',
+        people: '土のあんたは、みんなの溜まり場になりたがる。けど、誰もあんたを休ませてくれないよ。'
+      },
+      advice: {
+        love: '合わせるのが上手で、我慢も上手。だから相手は、あんたが平気だと思う。不平を溜めてから言うと、相手には爆発に聞こえる。小さな不満を、その日のうちに一つだけ言葉にしなさい。',
+        work: '任されると断れず、抱え込む。今の仕事で、自分でなくても回るものを一つ手放しなさい。手放した分だけ評価は上がる。抱えたままでは、誰もあんたの仕事を見ていない。',
+        money: '堅実さは間違いなく強み。ただ、安心を買うためだけの出費が増えていないか、見なさい。保険、備え、抱え込み。今月は固定費を一つ削って、その分を自分の体験に使うこと。',
+        people: '面倒を見るのが当たり前になっている関係が、一つか二つあるはず。それは優しさではなく、習慣だ。一度だけ、助けてほしいと頼んでごらん。逃げる人は、あんたの重さを持てない人だ。'
+      },
+      act: {
+        love: '今日、小さな「私はこうしてほしい」を一つ、笑って言う。',
+        work: '誰かに任せられる作業を一つ、今日中に渡す。',
+        money: '固定費を一つ見直して、浮いた分で小さな体験を予約する。',
+        people: '今週、誰かに「ちょっと助けて」と一言だけ送る。'
+      }
+    },
+    { // 金
+      speech: {
+        love: '金のあんたは白黒つけたがる。恋は灰色で育つのにね。',
+        work: '金のあんたは切るのが上手。切らなくていいものまで切ってないかい。',
+        money: '金のあんたの金は刃物だ。研ぐのはいい、振り回すな。',
+        people: '金のあんたは距離を測るのが上手。測りすぎて、誰も入れなくなってないかい。'
+      },
+      advice: {
+        love: '相手の言葉の粗が見えて、つい評価してしまう。正しさで裁くと、人は黙って離れる。今の関係で一つ、間違いを指摘しないでおきなさい。それで崩れないなら、それが本物だよ。',
+        work: '判断が早く、物事を整理できる。だが、人を切るのも同じ速さでやってしまう。今の職場で、まだ使い道のわからない人を一人、三ヶ月は切らずに置きなさい。それがあんたの層になる。',
+        money: '損得の判断は正確。だから、確実に見える話に大きく張りたくなる。一回の金額を先に決めて、それ以上は出さないと紙に書きなさい。線を引くのが、あんたの得意技だろう。',
+        people: '礼儀と線引きで身を守ってきた。それは賢い。けれど、本音を見せない相手に、人は本音を返さない。一人だけ、線の内側に入れなさい。選ぶのはあんたでいい。'
+      },
+      act: {
+        love: '気になった一言を今日は飲み込む。代わりに、いいところを一つ言う。',
+        work: '評価を下しかけた人を、今日は一回だけ話を聞く。',
+        money: '投資や買い物の上限額を決めて、紙に書いて財布に入れる。',
+        people: '一人に、自分の予定か本音を一つだけ話す。'
+      }
+    },
+    { // 水
+      speech: {
+        love: '水のあんたは流れに任せるのが上手。流されてるのと、同じ顔してるよ。',
+        work: '水のあんたは、どこへでも行ける。だから、どこにも残らない。',
+        money: '水のあんたの金は流れる。堰を一つ作らないと、田んぼは潤わないよ。',
+        people: '水のあんたは誰とでも混ざれる。混ざりすぎて、色が薄くなってないかい。'
+      },
+      advice: {
+        love: '相手に合わせて形を変えられる。だから、気づくと相手の都合のいい形になっている。今の恋で「これは譲れない」を一つ決めなさい。それを言っても残る相手なら、本物だよ。',
+        work: '適応力が高いぶん、軸がぼやける。三年後も自分の名前で語れるものを、一つ決めなさい。一つでいい。それができると、流れが道になる。',
+        money: '入ってきたら入っただけ使える人だね。悪いとは言わないが、溜まらない。今月、金額を決めた自動積立を一つ作りなさい。意志じゃなく、仕組みで止める。',
+        people: '場に合わせて色を変える。だから敵は少ないが、味方も薄い。今月は、意見の違う人に一度だけ、自分の考えを最後まで言いなさい。逃げなかった人が、信頼される。'
+      },
+      act: {
+        love: '譲れないことを一つ紙に書いて、今日一度だけ言葉にする。',
+        work: '三年後の名刺に書いておきたいことを一つ、書き出す。',
+        money: '口座から自動で移る積立を、今日設定する。',
+        people: '同意できない話に、一度だけ「私はこう思う」と言う。'
+      }
+    }
+  ];
+
+  /* 相性の型 */
+  var COMPAT = {
+    same: {
+      label: '同じ気の縁', base: 76,
+      attract: '{a}の気どうし。説明しなくても通じる安心感があって、沈黙が苦にならない。鏡を見ているような相手。',
+      caution: '似すぎているぶん、同じところで同時に沈む。落ち込む日は、二人で落ちないこと。',
+      advice: '月に一度は、あえて違うことをする。新しい店、知らない道——同じ景色を一つ増やすと、縁が長持ちする。'
+    },
+    genA: {
+      label: '与える縁', base: 87,
+      attract: '{a}のあなたが、{b}の相手を育てる関係。相手はあなたのそばでよく伸びるし、あなたも注ぐことで自分を取り戻す。',
+      caution: '与えすぎると、相手はそれが当たり前になる。たまには受け取ること。それが縁のバランス。',
+      advice: '「してあげた」を数えないこと。代わりに、相手に一つ頼んでみる。頼られるより、頼るほうが縁は深い。'
+    },
+    genB: {
+      label: '支えられる縁', base: 84,
+      attract: '{b}の相手が、{a}のあなたを潤す関係。そばにいると、なぜか呼吸が楽になる。',
+      caution: '支えられ慣れると、感謝を言う回数が減る。冷めたのではなく、ただ慣れただけ。',
+      advice: 'してもらったら、その日のうちに一言返す。「ありがとう」は、縁の金継ぎ。'
+    },
+    ctrlA: {
+      label: '導く縁', base: 65,
+      attract: '{a}のあなたが、{b}の相手を引っぱる関係。相手はあなたの強さに惹かれ、あなたは相手の柔らかさに救われる。',
+      caution: '正しさで押すと、相手は黙って遠ざかる。勝ちたくなったら、一歩下がって。',
+      advice: '指示ではなく、相談の形で話す。「こうしてほしい」より「どう思う？」が効く。'
+    },
+    ctrlB: {
+      label: '試される縁', base: 60,
+      attract: '{b}の相手に、あなたが引っぱられる関係。居心地がよくないのに、目が離せない。',
+      caution: '主導権を渡しすぎると、あなたの色が消える。合わせることと、なくなることは違う。',
+      advice: '月に一度は、自分の希望を先に言う。それでも残る縁なら、本物。'
+    }
+  };
+
+  /* ---------------- 小道具 ---------------- */
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function hashSeed(str) {
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function todayKey() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function jpDate(str) {
+    var p = String(str).split('-');
+    if (p.length !== 3) return str;
+    return Number(p[0]) + '年' + Number(p[1]) + '月' + Number(p[2]) + '日';
+  }
+  function elClass(i) { return 'el-' + i; }
+
+  /* ---------------- 天文計算 ---------------- */
+  function jdFromYmd(y, m, d, h) {
+    h = h || 0;
+    var Y = y, M = m;
+    if (M <= 2) { Y -= 1; M += 12; }
+    var A = Math.floor(Y / 100);
+    var B = 2 - A + Math.floor(A / 4);
+    return Math.floor(365.25 * (Y + 4716)) + Math.floor(30.6001 * (M + 1)) + d + B - 1524.5 + h / 24;
+  }
+  function rad(d) { return d * Math.PI / 180; }
+  function sunLong(jd) {
+    var T = (jd - 2451545.0) / 36525.0;
+    var L0 = 280.46646 + 36000.76983 * T + 0.0003032 * T * T;
+    var M = 357.52911 + 35999.05029 * T - 0.0001537 * T * T;
+    var C = (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(rad(M))
+      + (0.019993 - 0.000101 * T) * Math.sin(rad(2 * M))
+      + 0.000289 * Math.sin(rad(3 * M));
+    var tl = L0 + C;
+    var omega = 125.04 - 1934.136 * T;
+    var lam = tl - 0.00569 - 0.00478 * Math.sin(rad(omega));
+    return ((lam % 360) + 360) % 360;
+  }
+  var TERM_DEG = [315, 345, 15, 45, 75, 105, 135, 165, 195, 225, 255, 285];
+  function termJD(cycleYear, idx) {
+    var deg = TERM_DEG[idx];
+    var offset = ((deg - 315 + 360) % 360) * 365.2422 / 360;
+    var start = jdFromYmd(cycleYear, 2, 4, 0) + offset - 6;
+    var prev = null;
+    for (var i = 0; i <= 60; i++) {
+      var jd = start + i * 0.25;
+      var f = ((sunLong(jd) - deg + 540) % 360) - 180;
+      if (prev !== null && prev.f < 0 && f >= 0) {
+        var a = prev.jd, b = jd;
+        for (var k = 0; k < 44; k++) {
+          var mid = (a + b) / 2;
+          var fm = ((sunLong(mid) - deg + 540) % 360) - 180;
+          if (fm < 0) { a = mid; } else { b = mid; }
+        }
+        return (a + b) / 2;
+      }
+      prev = { jd: jd, f: f };
+    }
+    return start;
+  }
+
+  /* ---------------- 命式 ---------------- */
+  function buildChart(dateStr, hour) {
+    var p = String(dateStr).split('-');
+    var y = Number(p[0]), mo = Number(p[1]), da = Number(p[2]);
+    var jdUT = jdFromYmd(y, mo, da, hour === null ? 12 : hour) - 9 / 24;
+    var ipchun = termJD(y, 0);
+    var solarYear = jdUT >= ipchun ? y : y - 1;
+    var ys = ((solarYear - 4) % 10 + 10) % 10;
+    var yb = ((solarYear - 4) % 12 + 12) % 12;
+
+    var mIdx = 0;
+    for (var i = 0; i < 12; i++) {
+      var t = termJD(solarYear, i);
+      if (jdUT >= t) { mIdx = i; } else { break; }
+    }
+    var firstMS = ((ys % 5) * 2 + 2) % 10;
+    var ms = (firstMS + mIdx) % 10;
+    var mb = (2 + mIdx) % 12;
+
+    var jdn = Math.round(jdFromYmd(y, mo, da, 12));
+    var dIdx = ((jdn + 49) % 60 + 60) % 60;
+    if (hour !== null && hour >= 23) { dIdx = (dIdx + 1) % 60; }
+    var ds = dIdx % 10;
+    var db = dIdx % 12;
+
+    var hs = null, hb = null;
+    if (hour !== null) {
+      hb = Math.floor(((hour + 1) % 24) / 2);
+      hs = (ds * 2 + hb) % 10;
+    }
+
+    var counts = [0, 0, 0, 0, 0];
+    counts[STEM_EL[ys]]++;
+    counts[BRANCH_EL[yb]]++;
+    counts[STEM_EL[ms]]++;
+    counts[BRANCH_EL[mb]]++;
+    counts[STEM_EL[ds]]++;
+    counts[BRANCH_EL[db]]++;
+    if (hs !== null) {
+      counts[STEM_EL[hs]]++;
+      counts[BRANCH_EL[hb]]++;
+    }
+
+    var total = (hs === null) ? 6 : 8;
+    var maxI = 0, minI = 0;
+    for (var e = 1; e < 5; e++) {
+      if (counts[e] > counts[maxI]) maxI = e;
+      if (counts[e] < counts[minI]) minI = e;
+    }
+
+    return {
+      dateStr: dateStr, hour: hour,
+      solarYear: solarYear,
+      ys: ys, yb: yb, ms: ms, mb: mb, ds: ds, db: db, hs: hs, hb: hb,
+      counts: counts, total: total, maxI: maxI, minI: minI,
+      spread: counts[maxI] - counts[minI]
+    };
+  }
+
+  function tenGod(dayStem, other) {
+    var de = STEM_EL[dayStem], oe = STEM_EL[other];
+    var same = STEM_YANG[dayStem] === STEM_YANG[other];
+    if (de === oe) return same ? '比肩' : '劫財';
+    if (GEN[de] === oe) return same ? '食神' : '傷官';
+    if (CTRL[de] === oe) return same ? '偏財' : '正財';
+    if (CTRL[oe] === de) return same ? '偏官' : '正官';
+    return same ? '偏印' : '正印';
+  }
+
+  function branchRel(dayBr, yearBr) {
+    if (LIUHE[dayBr] === yearBr) {
+      return '今年は日支と合する年。人との縁がまとまりやすく、約束ごとが前に進む。';
+    }
+    if ((dayBr + 6) % 12 === yearBr) {
+      return '今年は日支と沖する年。環境が動きやすいので、決める前に一晩置くこと。';
+    }
+    if (SANHE[dayBr] && SANHE[dayBr].indexOf(yearBr) >= 0) {
+      return '今年は日支と調和する年。息の合う人と組むと、物事が一気に進む。';
+    }
+    return '';
+  }
+
+  /* ---------------- 四柱の描画 ---------------- */
+  function pillarHTML(role, sub, s, b, unknown, self, god) {
+    if (unknown) {
+      return '<div class="pillar pillar--unknown">' +
+        '<span class="pillar__role">' + role + '</span>' +
+        '<span class="pillar__char">—</span>' +
+        '<span class="pillar__el">時刻不明</span>' +
+        '</div>';
+    }
+    var cls = 'pillar' + (self ? ' pillar--self' : '');
+    var sm = STEMS[s];
+    var bm = BRANCHES[b];
+    var cel = elClass(STEM_EL[s]);
+    var bel = elClass(BRANCH_EL[b]);
+    var elLabel = EL_JA[STEM_EL[s]] + '・' + EL_JA[BRANCH_EL[b]];
+    return '' +
+      '<div class="' + cls + '">' +
+      '<span class="pillar__role">' + role + '</span>' +
+      '<span class="pillar__char ' + cel + '">' + sm + '</span>' +
+      '<span class="pillar__char ' + bel + '">' + bm + '</span>' +
+      '<span class="pillar__el">' + elLabel + '</span>' +
+      '<span class="pillar__god">' + (god || sub) + '</span>' +
+      '</div>';
+  }
+
+  function balanceHTML(c) {
+    var rows = '';
+    for (var e = 0; e < 5; e++) {
+      var pct = Math.round(c.counts[e] / c.total * 100);
+      var w = c.counts[e] === 0 ? 0 : Math.max(6, Math.round(c.counts[e] / Math.max(1, c.counts[c.maxI]) * 100));
+      var mark = e === c.minI ? ' <em>不足</em>' : (e === c.maxI ? ' <em>強</em>' : '');
+      rows += '' +
+        '<div class="bar-row">' +
+        '<span class="bar-row__name ' + elClass(e) + '">' + EL_JA[e] + '<small>' + EL_KANA[e] + '</small></span>' +
+        '<span class="bar-track"><span class="bar-fill" data-w="' + w + '" style="background:' + barColor(e) + '"></span></span>' +
+        '<span class="bar-row__val">' + c.counts[e] + mark + '<br>' + pct + '%</span>' +
+        '</div>';
+    }
+    var verdict;
+    if (c.spread >= 3) {
+      verdict = EL_JA[c.maxI] + 'が強く、' + EL_JA[c.minI] + 'が薄い';
+    } else if (c.spread === 2) {
+      verdict = 'やや偏りのある五行';
+    } else {
+      verdict = 'よく整った五行';
+    }
+    return '' +
+      '<div class="balance">' +
+      '<div class="balance__head"><h4>五行のバランス</h4><span class="balance__note">' + verdict + '</span></div>' +
+      rows +
+      '</div>';
+  }
+  function barColor(e) {
+    return ['#3f7f5f', '#c0523c', '#a67c2e', '#8a8272', '#33618c'][e];
+  }
+
+  function renderSaju(c, gender) {
+    var dm = DM[c.ds];
+    var g26 = tenGod(c.ds, 2);   // 2026 丙
+    var g27 = tenGod(c.ds, 3);   // 2027 丁
+    var g26o = GOD[g26], g27o = GOD[g27];
+    var rel26 = branchRel(c.db, 6);  // 午
+    var rel27 = branchRel(c.db, 7);  // 未
+    var weak = c.minI, strong = c.maxI;
+    var genderLabel = gender === 'm' ? '乾命（男性）' : '坤命（女性）';
+    var timeLabel = c.hour === null ? '時刻不明 ' : c.hour + '時台 ';
+    var el = EL[weak];
+
+    var godList = [
+      tenGod(c.ds, c.ys),
+      tenGod(c.ds, c.ms),
+      '日主',
+      c.hs === null ? '—' : tenGod(c.ds, c.hs)
+    ];
+
+    var html = '' +
+      '<div class="paper">' +
+      '<div class="stamp" aria-hidden="true">四柱</div>' +
+      '<div class="paper__head">' +
+      '<p class="paper__kicker">命式鑑定</p>' +
+      '<h3 class="paper__title">' + STEMS[c.ds] + BRANCHES[c.db] + 'の日主 — ' + dm.title + '</h3>' +
+      '<p class="paper__meta"><span>' + jpDate(c.dateStr) + ' ' + timeLabel + '生まれ</span><span>' + genderLabel + '</span><span>節気：' + SEASON[c.mb] + 'より</span></p>' +
+      '</div>' +
+      '<div class="pillars">' +
+      pillarHTML('年柱', '祖父母・幼少', c.ys, c.yb, false, false, godList[0]) +
+      pillarHTML('月柱', '両親・青年', c.ms, c.mb, false, false, godList[1]) +
+      pillarHTML('日柱', '自分・伴侶', c.ds, c.db, false, true, '日主') +
+      pillarHTML('時柱', '子孫・晩年', c.hs, c.hb, c.hs === null, false, godList[3]) +
+      '</div>' +
+      '<p class="pillars-note">年柱＝祖父母と幼少期　月柱＝両親と青年期　日柱＝自分と伴侶　時柱＝子孫と晩年。下段の小さな字は、日主から見た十神です。</p>' +
+      '<div class="dm"><b>' + STEMS[c.ds] + '（' + STEM_KANA[c.ds] + '）</b>' +
+      '<span>' + (STEM_YANG[c.ds] ? '陽' : '陰') + 'の' + EL_JA[STEM_EL[c.ds]] + ' ・ ' + dm.title + ' ／ 日支 ' + BRANCHES[c.db] + '（' + BRANCH_KANA[c.db] + '）</span></div>' +
+      (c.hs === null ? '<p class="paper__meta" style="margin-top:6px">時柱が不明のため、六文字で読みました。時刻が分かると、さらに深く見えます。</p>' : '') +
+      balanceHTML(c) +
+      '<div class="reads">' +
+      '<div class="read"><h4>天性<span>生まれつき</span></h4>' +
+      '<p>' + dm.text + '</p>' +
+      '<p>' + SEASON_TEXT[c.mb] + '</p>' +
+      '<p>' + (c.spread >= 3 ? EL[strong].high : (c.spread === 2 ? '五行に少し偏りがある。強すぎる気を抑え、薄い気を足すと、流れがなめらかになる。' : '五行はよく整っている。大きな波は少ない代わりに、自分で流れを作る力がある。')) + '</p>' +
+      '<p>' + el.low + '</p>' +
+      '</div>' +
+      '<div class="read"><h4>2026年 丙午<span>今年</span></h4>' +
+      '<p>' + g26o.y26 + '</p>' +
+      (rel26 ? '<p>' + rel26 + '</p>' : '') +
+      '<p class="chip-row"><span class="chip chip--hot">今年の十神：' + g26 + '（' + g26o.gloss + '）</span></p>' +
+      '</div>' +
+      '<div class="read"><h4>2027年 丁未<span>来年</span></h4>' +
+      '<p>' + g27o.y27 + '</p>' +
+      (rel27 ? '<p>' + rel27 + '</p>' : '') +
+      '<p class="chip-row"><span class="chip">来年の十神：' + g27 + '（' + g27o.gloss + '）</span></p>' +
+      '</div>' +
+      '<div class="read"><h4>恋愛運<span>2026 → 27</span></h4><p>' + g26o.love + '</p>' +
+      '<p class="next">2027年は' + g27 + 'の年。' + g27o.love + '</p></div>' +
+      '<div class="read"><h4>金運<span>2026 → 27</span></h4><p>' + g26o.money + '</p>' +
+      '<p class="next">2027年は' + g27 + 'の年。' + g27o.money + '</p></div>' +
+      '<div class="read"><h4>仕事・学業運<span>2026 → 27</span></h4><p>' + g26o.work + '</p>' +
+      '<p class="next">2027年は' + g27 + 'の年。' + g27o.work + '</p></div>' +
+      '<div class="read"><h4>開運の鍵<span>氣の補い</span></h4>' +
+      (c.spread <= 1
+        ? '<p>五行はよく整っている。無理に何かを足すより、今のリズムを守ること。それが、いちばんの開運になる。</p>'
+        : '<p>薄いのは' + EL_JA[weak] + 'の気。' + el.low + '</p>') +
+      '<dl class="keys">' +
+      '<div class="key"><dt>色</dt><dd>' + el.color + '</dd></div>' +
+      '<div class="key"><dt>方角</dt><dd>' + el.dir + '</dd></div>' +
+      '<div class="key"><dt>数字</dt><dd>' + el.num + '</dd></div>' +
+      '<div class="key"><dt>アイテム</dt><dd>' + el.item + '</dd></div>' +
+      '</dl>' +
+      '<p style="margin-top:10px">今日から足すなら、' + el.act + '。</p>' +
+      '</div>' +
+      '</div>' +
+      '<div class="amulet">' +
+      '<canvas id="amuletCanvas" width="640" height="960" aria-label="開運お守りカード"></canvas>' +
+      '<div class="amulet__body">' +
+      '<h4>開運御守</h4>' +
+      '<p>あなたの四柱と、足りない気を金箔の一枚に。保存して、待ち受けや財布の隅へ。</p>' +
+      '<a class="btn" id="amuletDl" href="#" download="gekkadou-omamori.png">お守りカードを保存</a>' +
+      '</div>' +
+      '</div>' +
+      '</div>';
+
+    return html;
+  }
+
+  /* ---------------- お守りカード ---------------- */
+  var CANVAS_SERIF = '"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP",serif';
+
+  function spaced(g, text, x, y, gap) {
+    var chars = text.split('');
+    var widths = chars.map(function (ch) { return g.measureText(ch).width; });
+    var total = widths.reduce(function (a, b) { return a + b; }, 0) + gap * (chars.length - 1);
+    var cx = x - total / 2;
+    for (var i = 0; i < chars.length; i++) {
+      g.fillText(chars[i], cx + widths[i] / 2, y);
+      cx += widths[i] + gap;
+    }
+  }
+
+  function drawAmulet(cv, c, gender) {
+    var W = 640, H = 960;
+    var g = cv.getContext('2d');
+    if (!g) return false;
+    cv.width = W; cv.height = H;
+
+    var bg = g.createRadialGradient(W / 2, 240, 30, W / 2, 380, 780);
+    bg.addColorStop(0, '#221a35');
+    bg.addColorStop(0.55, '#151024');
+    bg.addColorStop(1, '#0a0812');
+    g.fillStyle = bg;
+    g.fillRect(0, 0, W, H);
+
+    // 文様（格子）
+    g.save();
+    g.strokeStyle = 'rgba(212,175,55,0.055)';
+    g.lineWidth = 1;
+    for (var i = -H; i < W + H; i += 46) {
+      g.beginPath(); g.moveTo(i, 0); g.lineTo(i + H, H); g.stroke();
+      g.beginPath(); g.moveTo(i, H); g.lineTo(i + H, 0); g.stroke();
+    }
+    g.restore();
+
+
+    // 光の粒
+    var rnd = mulberry32(20261204);
+    for (var d = 0; d < 60; d++) {
+      var px = rnd() * W, py = rnd() * H;
+      var r = rnd() * 1.6 + 0.4;
+      g.fillStyle = 'rgba(240,217,138,' + (0.06 + rnd() * 0.16).toFixed(2) + ')';
+      g.beginPath();
+      g.arc(px, py, r, 0, Math.PI * 2);
+      g.fill();
+    }
+
+    // 枠
+    g.strokeStyle = '#d4af37';
+    g.lineWidth = 3;
+    g.strokeRect(26, 26, W - 52, H - 52);
+    g.strokeStyle = 'rgba(212,175,55,0.55)';
+    g.lineWidth = 1;
+    g.strokeRect(40, 40, W - 80, H - 80);
+
+    // 四隅の飾り
+    function corner(x, y) {
+      g.save();
+      g.translate(x, y);
+      g.rotate(Math.PI / 4);
+      g.strokeStyle = '#d4af37';
+      g.lineWidth = 1.4;
+      g.strokeRect(-9, -9, 18, 18);
+      g.fillStyle = 'rgba(212,175,55,0.35)';
+      g.fillRect(-3, -3, 6, 6);
+      g.restore();
+    }
+    corner(40, 40); corner(W - 40, 40); corner(40, H - 40); corner(W - 40, H - 40);
+
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+
+    // 上部
+    g.fillStyle = 'rgba(212,175,55,0.85)';
+    g.font = '500 21px ' + CANVAS_SERIF;
+    spaced(g, '韓国占いの館　月下堂', W / 2, 100, 4);
+
+    g.strokeStyle = 'rgba(212,175,55,0.45)';
+    g.lineWidth = 1;
+    g.beginPath();
+    g.moveTo(W / 2 - 60, 130);
+    g.lineTo(W / 2 + 60, 130);
+    g.stroke();
+
+    g.fillStyle = '#f7ead0';
+    g.font = '600 64px ' + CANVAS_SERIF;
+    spaced(g, '開運御守', W / 2, 202, 10);
+
+    g.fillStyle = 'rgba(212,175,55,0.75)';
+    g.font = '400 15px ' + CANVAS_SERIF;
+    spaced(g, '四柱推命', W / 2, 262, 10);
+
+    // 四柱
+    var roles = ['年柱', '月柱', '日柱', '時柱'];
+    var stems = [STEMS[c.ys], STEMS[c.ms], STEMS[c.ds], c.hs === null ? '—' : STEMS[c.hs]];
+    var brs = [BRANCHES[c.yb], BRANCHES[c.mb], BRANCHES[c.db], c.hb === null ? '—' : BRANCHES[c.hb]];
+    var xs = [W / 2 - 177, W / 2 - 59, W / 2 + 59, W / 2 + 177];
+
+    for (var k = 0; k < 4; k++) {
+      var x = xs[k];
+      g.fillStyle = 'rgba(212,175,55,0.65)';
+      g.font = '400 15px ' + CANVAS_SERIF;
+      g.fillText(roles[k], x, 350);
+
+      g.fillStyle = k === 2 ? '#fff3d6' : '#e9dcc2';
+      g.font = '500 50px ' + CANVAS_SERIF;
+      g.fillText(stems[k], x, 404);
+      g.fillText(brs[k], x, 460);
+    }
+
+    g.strokeStyle = 'rgba(212,175,55,0.3)';
+    g.beginPath();
+    g.moveTo(90, 510);
+    g.lineTo(W - 90, 510);
+    g.stroke();
+
+    // 日主
+    g.fillStyle = 'rgba(212,175,55,0.7)';
+    g.font = '400 14px ' + CANVAS_SERIF;
+    spaced(g, '日主', W / 2, 548, 8);
+
+    g.fillStyle = '#f7ead0';
+    g.font = '500 30px ' + CANVAS_SERIF;
+    g.fillText(STEMS[c.ds] + ' — ' + DM[c.ds].title, W / 2, 590);
+
+    // 五行の不足
+    g.fillStyle = 'rgba(212,175,55,0.7)';
+    g.font = '400 14px ' + CANVAS_SERIF;
+    spaced(g, '五行の不足', W / 2, 640, 6);
+
+    g.fillStyle = '#f7ead0';
+    g.font = '500 26px ' + CANVAS_SERIF;
+    g.fillText(c.spread <= 1 ? '五行、よく整う' : EL_JA[c.minI] + '（' + EL_KANA[c.minI] + '）を補う', W / 2, 678);
+
+    // 生年月日
+    g.fillStyle = 'rgba(236,224,203,0.75)';
+    g.font = '400 19px ' + CANVAS_SERIF;
+    var tl = c.dateStr.replace(/-/g, '.');
+    g.fillText(tl + '　' + (gender === 'm' ? '乾命' : '坤命'), W / 2, 730);
+
+    // 下部の飾り
+    g.strokeStyle = 'rgba(212,175,55,0.4)';
+    g.beginPath();
+    g.moveTo(170, 770);
+    g.lineTo(W - 170, 770);
+    g.stroke();
+
+    g.fillStyle = 'rgba(212,175,55,0.55)';
+    g.font = '400 13px ' + CANVAS_SERIF;
+    spaced(g, '占いは娯楽。道はあなたが選ぶ。', W / 2, 806, 3);
+
+    // 印
+    g.save();
+    g.translate(W / 2, 872);
+    g.rotate(-0.05);
+    g.fillStyle = 'rgba(201,74,56,0.92)';
+    g.fillRect(-42, -34, 84, 68);
+    g.strokeStyle = 'rgba(255,236,220,0.5)';
+    g.lineWidth = 1.5;
+    g.strokeRect(-36, -28, 72, 56);
+    g.fillStyle = '#fdeee2';
+    g.font = '600 26px ' + CANVAS_SERIF;
+    g.fillText('白月', 0, 0);
+    g.restore();
+    return true;
+  }
+
+  /* ---------------- 神占 ---------------- */
+  var drawCount = {};
+
+  /* 生年月日から日柱（日主）を読む。空・不正なら null。 */
+  function oracleChart(dateVal) {
+    var v = String(dateVal == null ? '' : dateVal);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return null;
+    var y = Number(v.slice(0, 4));
+    if (y < 1900 || y > 2026) return null;
+    try { return buildChart(v, null); } catch (e) { return null; }
+  }
+
+  function elNuance(c) {
+    var e = STEM_EL[c.ds];
+    if (c.spread >= 2 && c.counts[e] === c.counts[c.maxI]) {
+      return '盤でも' + EL_JA[e] + 'が強く出ている。強い気は、使い方ひとつで灯にも刃にもなる。';
+    }
+    if (c.spread >= 2 && c.counts[e] === c.counts[c.minI]) {
+      return '盤では' + EL_JA[e] + 'が薄め。日主の気を意識して足すと、卦の通り道が太くなる。';
+    }
+    return '盤の五行はよく整っている。日主の' + EL_JA[e] + 'を、素直に使えばいい。';
+  }
+
+  function oracleSpeech(cat, chart) {
+    if (!chart) return pick(SPEECH_RESULT.shinjeom, todayKey() + cat);
+    return ORACLE_EL[STEM_EL[chart.ds]].speech[cat];
+  }
+
+  function renderOracle(cat, chart) {
+    var list = ORACLES[cat];
+    var sig = chart ? (chart.dateStr + ':' + chart.ds) : 'free';
+    var key = cat + '|' + sig;
+    var seed = hashSeed(todayKey() + ':' + key);
+    var rnd = mulberry32(seed);
+    var idx = (Math.floor(rnd() * list.length) + (drawCount[key] || 0)) % list.length;
+    drawCount[key] = (drawCount[key] || 0) + 1;
+    var o = list[idx];
+    var d = new Date();
+    var dateLabel = d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日';
+
+    var signHTML = '';
+    var personalHTML = '';
+    var moreHTML = '';
+    if (chart) {
+      var de = STEM_EL[chart.ds];
+      var yin = STEM_YANG[chart.ds] ? '陽' : '陰';
+      signHTML = '' +
+        '<p class="oracle-sign">' +
+        '<b>日主：<i class="' + elClass(de) + '">' + STEMS[chart.ds] + '</i>（' + yin + 'の' + EL_JA[de] + '）の気運</b>' +
+        '<span>' + jpDate(chart.dateStr) + '生まれ ・ ' + elNuance(chart) + '</span>' +
+        '</p>';
+      personalHTML = '' +
+        '<div class="read oracle-read">' +
+        '<h4>' + EL_JA[de] + 'の気のあなたへ<span>日主から</span></h4>' +
+        '<p>この卦を、' + EL_JA[de] + 'の気のあなたの盤に重ねて読むと——</p>' +
+        '<p>' + ORACLE_EL[de].advice[cat] + '</p>' +
+        '<p class="next">今日やるなら、' + ORACLE_EL[de].act[cat] + '</p>' +
+        '</div>';
+    } else {
+      moreHTML = '<p class="oracle-more">生年月日を入れるとさらに深い神占が見られます。</p>';
+    }
+
+    return '' +
+      '<div class="paper">' +
+      '<div class="stamp" aria-hidden="true">神占</div>' +
+      '<div class="paper__head">' +
+      '<p class="paper__kicker">' + dateLabel + 'の卦' + (chart ? ' ／ 生年月日より' : '') + '</p>' +
+      '<h3 class="paper__title">' + o.title + '</h3>' +
+      '<p class="paper__meta"><span class="chip chip--hot">' + o.tag + '</span>　鈴は三度鳴った。神様は、答えを返している。</p>' +
+      '</div>' +
+      signHTML +
+      '<div class="reads" style="margin-top:16px">' +
+      '<div class="read" style="border-top:0;padding-top:0"><h4>卦のことば</h4><p>' + o.body + '</p></div>' +
+      personalHTML +
+      '<div class="read" style="border-top:0;padding-top:0">' +
+      '<h4>今日の開運行動</h4><p>' + o.act + '</p>' +
+      '<h4 style="margin-top:14px">気をつけること</h4><p>' + o.care + '</p>' +
+      '</div>' +
+      '</div>' +
+      moreHTML +
+      '</div>';
+  }
+
+  /* ---------------- 相性 ---------------- */
+  function relationType(a, b) {
+    var ea = STEM_EL[a.ds], eb = STEM_EL[b.ds];
+    if (ea === eb) return 'same';
+    if (GEN[ea] === eb) return 'genA';
+    if (GEN[eb] === ea) return 'genB';
+    if (CTRL[ea] === eb) return 'ctrlA';
+    return 'ctrlB';
+  }
+
+  function renderGunghap(a, b, nameA, nameB) {
+    var type = relationType(a, b);
+    var t = COMPAT[type];
+    var ea = STEM_EL[a.ds], eb = STEM_EL[b.ds];
+    var score = t.base;
+
+    if (STEM_YANG[a.ds] !== STEM_YANG[b.ds]) { score += 5; }
+    var relBranch = '';
+    if (LIUHE[a.db] === b.db) { score += 8; relBranch = '日支は六合。生まれつきの馴染みがある。'; }
+    else if ((a.db + 6) % 12 === b.db) { score -= 11; relBranch = '日支は沖。ぶつかるほど、互いの輪郭が見える関係。'; }
+    else if (SANHE[a.db] && SANHE[a.db].indexOf(b.db) >= 0) { score += 6; relBranch = '日支は三合。呼吸が合いやすい。'; }
+    else { relBranch = '日支は特別な組み合わせではない。だからこそ、二人で作っていける。'; }
+
+    if (score > 97) score = 97;
+    if (score < 38) score = 38;
+
+    var grade, gradeSub;
+    if (score >= 88) { grade = '天縁'; gradeSub = '生まれる前からの縁'; }
+    else if (score >= 80) { grade = '好相性'; gradeSub = '育てるほど深くなる'; }
+    else if (score >= 70) { grade = 'まずまずの縁'; gradeSub = '習慣で強くなる'; }
+    else if (score >= 58) { grade = '試し合う縁'; gradeSub = '磨かれて伸びる'; }
+    else { grade = '遠回りの縁'; gradeSub = '急がば回れ'; }
+
+    var fill = t.attract.replace(/\{a\}/g, EL_JA[ea]).replace(/\{b\}/g, EL_JA[eb]);
+    var caution = t.caution;
+    var advice = t.advice;
+
+    var bridge;
+    if (type === 'ctrlA') { bridge = GEN[ea]; }
+    else if (type === 'ctrlB') { bridge = GEN[eb]; }
+    else if (type === 'genA') { bridge = GEN[eb]; }
+    else if (type === 'genB') { bridge = GEN[ea]; }
+    else { bridge = GEN[ea]; }
+    var be = EL[bridge];
+
+    var C = 2 * Math.PI * 52;
+    var offset = C * (1 - score / 100);
+
+    return '' +
+      '<div class="paper">' +
+      '<div class="stamp" aria-hidden="true">宮合</div>' +
+      '<div class="paper__head">' +
+      '<p class="paper__kicker">相性鑑定・' + t.label + '</p>' +
+      '<h3 class="paper__title">' + esc(nameA) + ' と ' + esc(nameB) + ' の縁</h3>' +
+      '<p class="paper__meta"><span>' + jpDate(a.dateStr) + '</span><span>×</span><span>' + jpDate(b.dateStr) + '</span></p>' +
+      '</div>' +
+      '<div class="ring">' +
+      '<svg viewBox="0 0 120 120" aria-hidden="true">' +
+      '<defs><linearGradient id="ringGold" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0%" stop-color="#c9a233"/><stop offset="55%" stop-color="#e8cf84"/><stop offset="100%" stop-color="#c94a38"/>' +
+      '</linearGradient></defs>' +
+      '<circle class="ring__track" cx="60" cy="60" r="52"/>' +
+      '<circle class="ring__fill" cx="60" cy="60" r="52" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + C.toFixed(1) + '" data-off="' + offset.toFixed(1) + '"/>' +
+      '</svg>' +
+      '<div class="ring__num"><b>' + score + '<i>%</i></b><span>縁の重さ</span></div>' +
+      '</div>' +
+      '<p class="grade">' + grade + '<small>' + gradeSub + '</small></p>' +
+      '<div class="pair">' +
+      '<div class="pair__side"><b class="' + elClass(ea) + '">' + STEMS[a.ds] + BRANCHES[a.db] + '</b><span>' + esc(nameA) + ' ・ ' + EL_JA[ea] + 'の' + DM[a.ds].title + '</span></div>' +
+      '<div class="pair__mid">＋</div>' +
+      '<div class="pair__side"><b class="' + elClass(eb) + '">' + STEMS[b.ds] + BRANCHES[b.db] + '</b><span>' + esc(nameB) + ' ・ ' + EL_JA[eb] + 'の' + DM[b.ds].title + '</span></div>' +
+      '</div>' +
+      '<div class="reads" style="margin-top:14px">' +
+      '<div class="read"><h4>惹かれる理由</h4><p>' + fill + '</p><p>' + relBranch + '</p></div>' +
+      '<div class="read"><h4>気をつけること</h4><p>' + caution + '</p></div>' +
+      '<div class="read"><h4>付き合い方</h4><p>' + advice + '</p></div>' +
+      '<div class="read"><h4>縁の処方箋</h4><p>' +
+      '二人の間を取り持つのは' + EL_JA[bridge] + 'の気。' + be.color + 'のものを一つ、二人の間に置くといい。' + be.item + 'が手ごろ。' +
+      'そして、' + be.act + 'を、二人で一度やってみて。' +
+      '</p></div>' +
+      '</div>' +
+      '</div>';
+  }
+
+  /* ---------------- 画面まわり ---------------- */
+  var $ = function (id) { return document.getElementById(id); };
+  var speechEl = $('speechText');
+  var hero = $('hero');
+  var oracleBd = $('oracle-birth');
+  var oracleStateEl = $('oracleBirthState');
+  var state = { tab: 'saju', cat: 'love', divining: false };
+
+  var SPEECH_TAB = {
+    saju: '四柱は、生まれた瞬間の設計図さ。隠しても無駄だよ。柱は、正直だからね。',
+    shinjeom: '鈴はね、嘘をつかない。鳴らす前に、心の中で一つだけ決めておきな。',
+    gunghap: '縁には重さがある。軽い縁ほど、風に飛ばされる。二人の重さ、測ってあげる。'
+  };
+  var SPEECH_RESULT = {
+    saju: [
+      'ふうん、いい柱だ。…この人は、人に使われるより、人を動かす側だね。',
+      '悪くないよ。ただし、気をつけるところが一つだけある。ちゃんと書いておいた。',
+      '時刻まで教えてくれてありがとう。その分、深く見えたよ。'
+    ],
+    shinjeom: [
+      '出たよ。…ちょっと耳の痛いことを言うから、覚悟して。',
+      '神様は、優しいだけじゃない。でもね、ちゃんと道は残してくれる。'
+    ],
+    gunghap: [
+      '…悪くない縁だね。大事にしな。',
+      '縁は、点数じゃない。どう使うかだよ。'
+    ]
+  };
+
+  function say(text) {
+    if (!speechEl) return;
+    speechEl.classList.add('is-fading');
+    setTimeout(function () {
+      speechEl.textContent = text;
+      speechEl.classList.remove('is-fading');
+    }, 180);
+  }
+  function pick(arr, seedStr) {
+    var r = mulberry32(hashSeed(seedStr || todayKey()));
+    return arr[Math.floor(r() * arr.length) % arr.length];
+  }
+  function tabSpeech(name) {
+    if (name === 'shinjeom') {
+      var c = oracleBd ? oracleChart(oracleBd.value) : null;
+      if (c) return '四柱、見たよ。' + EL_JA[STEM_EL[c.ds]] + 'の気のあんたか。' + SPEECH_TAB.shinjeom;
+    }
+    return SPEECH_TAB[name];
+  }
+
+  /* タブ */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  function setTab(name, focus) {
+    state.tab = name;
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('data-tab') === name;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      var panel = $('panel-' + t.getAttribute('data-tab'));
+      if (panel) { panel.hidden = !on; }
+      if (on && focus) { t.focus(); }
+    });
+    say(tabSpeech(name));
+    try {
+      if (history && history.replaceState) { history.replaceState(null, '', '#' + name); }
+    } catch (e) { /* ignore */ }
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { setTab(t.getAttribute('data-tab')); });
+    t.addEventListener('keydown', function (ev) {
+      var k = ev.key;
+      var dir = (k === 'ArrowRight' || k === 'ArrowDown') ? 1 : ((k === 'ArrowLeft' || k === 'ArrowUp') ? -1 : 0);
+      if (!dir) return;
+      ev.preventDefault();
+      var n = (i + dir + tabs.length) % tabs.length;
+      setTab(tabs[n].getAttribute('data-tab'), true);
+    });
+  });
+
+  /* 時刻セレクト */
+  function fillTimeSelect(sel, withUnknown) {
+    if (!sel) return;
+    var html = '';
+    if (withUnknown) { html += '<option value="unknown">時刻不明</option>'; }
+    for (var h = 0; h < 24; h++) {
+      var br = Math.floor(((h + 1) % 24) / 2);
+      html += '<option value="' + h + '">' + pad2(h) + '時台（' + BRANCHES[br] + 'の刻）</option>';
+    }
+    sel.innerHTML = html;
+  }
+  fillTimeSelect($('birthTime'), true);
+  fillTimeSelect($('gATime'), true);
+  fillTimeSelect($('gBTime'), true);
+
+  /* 性別 */
+  var gender = 'f';
+  Array.prototype.slice.call(document.querySelectorAll('.seg__btn')).forEach(function (b) {
+    b.addEventListener('click', function () {
+      gender = b.getAttribute('data-gender');
+      Array.prototype.slice.call(document.querySelectorAll('.seg__btn')).forEach(function (x) {
+        var on = x === b;
+        x.classList.toggle('is-on', on);
+        x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      saveField('kfortune_gender', gender);
+    });
+  });
+
+  /* localStorage（入力時にだけ書く） */
+  function saveField(key, val) {
+    try { localStorage.setItem(key, val); } catch (e) { /* ignore */ }
+  }
+  function readField(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+  (function restore() {
+    var b = readField('kfortune_birth');
+    var t = readField('kfortune_time');
+    var g = readField('kfortune_gender');
+    if (b && /^\d{4}-\d{2}-\d{2}$/.test(b)) {
+      if ($('birthDate')) { $('birthDate').value = b; }
+      if (oracleBd) { oracleBd.value = b; }
+    }
+    if (t && $('birthTime')) {
+      $('birthTime').value = t;
+      if ($('birthTime').value !== t) { $('birthTime').value = 'unknown'; }
+    }
+    if (g === 'm' || g === 'f') {
+      gender = g;
+      Array.prototype.slice.call(document.querySelectorAll('.seg__btn')).forEach(function (x) {
+        var on = x.getAttribute('data-gender') === g;
+        x.classList.toggle('is-on', on);
+        x.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+  })();
+
+  var bd = $('birthDate'), bt = $('birthTime');
+
+  /* 生年月日：四柱タブ ⇄ 神占タブ 双方向同期 */
+  function updateOracleState() {
+    if (!oracleStateEl) return;
+    var c = oracleBd ? oracleChart(oracleBd.value) : null;
+    if (!c) { oracleStateEl.textContent = ''; return; }
+    oracleStateEl.textContent = '四柱：' + STEMS[c.ds] + BRANCHES[c.db] + 'の日 ・ ' +
+      (STEM_YANG[c.ds] ? '陽' : '陰') + 'の' + EL_JA[STEM_EL[c.ds]] + 'を読みました。';
+  }
+  function syncBirth(from) {
+    var v = from === 'oracle' ? (oracleBd ? oracleBd.value : '') : (bd ? bd.value : '');
+    if (bd && from !== 'saju' && bd.value !== v) { bd.value = v; }
+    if (oracleBd && from !== 'oracle' && oracleBd.value !== v) { oracleBd.value = v; }
+    saveField('kfortune_birth', v);
+    updateOracleState();
+  }
+  bd.addEventListener('change', function () { syncBirth('saju'); });
+  bd.addEventListener('input', function () { syncBirth('saju'); });
+  if (oracleBd) {
+    oracleBd.addEventListener('change', function () { syncBirth('oracle'); });
+    oracleBd.addEventListener('input', function () { syncBirth('oracle'); });
+  }
+  bt.addEventListener('change', function () { saveField('kfortune_time', bt.value); });
+  updateOracleState();
+
+  /* 四柱フォーム */
+  $('sajuForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var err = $('sajuErr');
+    err.textContent = '';
+    var dateVal = bd.value;
+    if (!dateVal || !/^\d{4}-\d{2}-\d{2}$/.test(dateVal)) {
+      err.textContent = '生年月日を入れてください。';
+      bd.focus();
+      return;
+    }
+    var y = Number(dateVal.slice(0, 4));
+    if (y < 1900 || y > 2026) {
+      err.textContent = '1900年から2026年のあいだでお願いします。';
+      return;
+    }
+    var hr = bt.value === 'unknown' ? null : Number(bt.value);
+    var chart;
+    try {
+      chart = buildChart(dateVal, hr);
+    } catch (e) {
+      err.textContent = 'うまく計算できませんでした。日付を確かめてください。';
+      return;
+    }
+
+    var out = $('sajuOut');
+    out.innerHTML = renderSaju(chart, gender);
+    var cv = $('amuletCanvas');
+    if (cv && drawAmulet(cv, chart, gender)) {
+      var link = $('amuletDl');
+      try {
+        link.href = cv.toDataURL('image/png');
+      } catch (e) {
+        link.removeAttribute('download');
+        link.href = '#';
+      }
+    }
+    // バーを伸ばす
+    setTimeout(function () {
+      Array.prototype.slice.call(out.querySelectorAll('.bar-fill')).forEach(function (b) {
+        b.style.width = b.getAttribute('data-w') + '%';
+      });
+    }, 60);
+
+    say(pick(SPEECH_RESULT.saju, dateVal + gender));
+    scrollToOut(out);
+  });
+
+  function scrollToOut(el) {
+    if (!el || !el.scrollIntoView) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setTimeout(function () {
+      el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    }, 120);
+  }
+
+  /* 神占 */
+  var catBtns = Array.prototype.slice.call(document.querySelectorAll('.cat'));
+  catBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.cat = b.getAttribute('data-cat');
+      catBtns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      say(SPEECH_TAB.shinjeom);
+    });
+  });
+
+  var ringBtn = $('ringBtn');
+  ringBtn.addEventListener('click', function () {
+    if (state.divining) return;
+    var chart = oracleBd ? oracleChart(oracleBd.value) : null;
+    state.divining = true;
+    ringBtn.disabled = true;
+    ringBtn.classList.add('is-ringing');
+    hero.classList.add('is-ringing');
+    playBell();
+    var out = $('shinjeomOut');
+    out.innerHTML = '<div class="divining"><div class="divining__dots"><i></i><i></i><i></i></div><p>鈴を鳴らしています…</p></div>';
+    setTimeout(function () {
+      ringBtn.classList.remove('is-ringing');
+      hero.classList.remove('is-ringing');
+      out.innerHTML = renderOracle(state.cat, chart);
+      say(oracleSpeech(state.cat, chart));
+      state.divining = false;
+      ringBtn.disabled = false;
+    }, 1500);
+  });
+
+  function playBell() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      var ctx = new AC();
+      var t0 = ctx.currentTime;
+      var freqs = [1480, 2210, 2960, 4210];
+      for (var s = 0; s < 3; s++) {
+        var start = t0 + s * 0.22;
+        for (var i = 0; i < freqs.length; i++) {
+          var o = ctx.createOscillator();
+          var gn = ctx.createGain();
+          o.type = 'sine';
+          o.frequency.value = freqs[i] * (1 + (i % 2 ? 0.002 : -0.002));
+          var peak = (0.16 / (i + 1)) * (1 - s * 0.22);
+          gn.gain.setValueAtTime(0, start);
+          gn.gain.linearRampToValueAtTime(peak, start + 0.008);
+          gn.gain.exponentialRampToValueAtTime(0.0008, start + 1.5);
+          o.connect(gn);
+          gn.connect(ctx.destination);
+          o.start(start);
+          o.stop(start + 1.6);
+        }
+      }
+      setTimeout(function () { try { ctx.close(); } catch (e) { } }, 2600);
+    } catch (e) { /* silent */ }
+  }
+
+  /* 相性 */
+  var gA = $('gA'), gB = $('gB'), gAT = $('gATime'), gBT = $('gBTime');
+  $('gunghapForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var err = $('gunghapErr');
+    err.textContent = '';
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(gA.value) || !/^\d{4}-\d{2}-\d{2}$/.test(gB.value)) {
+      err.textContent = '二人の生年月日を入れてください。';
+      if (!gA.value) { gA.focus(); } else { gB.focus(); }
+      return;
+    }
+    var nameA = ($('gAName').value || '').trim() || 'あなた';
+    var nameB = ($('gBName').value || '').trim() || 'お相手';
+    var a, b;
+    try {
+      a = buildChart(gA.value, gAT.value === 'unknown' ? null : Number(gAT.value));
+      b = buildChart(gB.value, gBT.value === 'unknown' ? null : Number(gBT.value));
+    } catch (e) {
+      err.textContent = 'うまく計算できませんでした。日付を確かめてください。';
+      return;
+    }
+    var out = $('gunghapOut');
+    out.innerHTML = renderGunghap(a, b, nameA, nameB);
+    var ring = out.querySelector('.ring__fill');
+    if (ring) {
+      setTimeout(function () { ring.setAttribute('stroke-dashoffset', ring.getAttribute('data-off')); }, 80);
+    }
+    say(pick(SPEECH_RESULT.gunghap, gA.value + gB.value));
+    scrollToOut(out);
+  });
+
+  /* 起動 */
+  (function boot() {
+    var h = (location.hash || '').replace('#', '');
+    if (h === 'saju' || h === 'shinjeom' || h === 'gunghap') {
+      setTab(h);
+      say(tabSpeech(h));
+    }
+  })();
+})();
+
+</script>
+</body>
+</html>
